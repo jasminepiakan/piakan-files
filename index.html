@@ -500,7 +500,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/' + id + '.mp3';
+      a.src = 'audio/' + id + '.mp3?v=3';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -516,10 +516,10 @@ var PFVoice = (function(){
           seen[id] = true;
           var a = new Audio();
           a.preload = 'auto';
-          a.src = 'audio/' + id + '.mp3';
+          a.src = 'audio/' + id + '.mp3?v=3';
         }
       }
-      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3';
+      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=3';
     }catch(e){}
   }
   function playWin(){
@@ -527,7 +527,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/win.mp3';
+      a.src = 'audio/win.mp3?v=3';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
