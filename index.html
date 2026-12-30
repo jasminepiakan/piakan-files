@@ -352,10 +352,10 @@ var PFLogic = (function(){
   }
   function evaluateAccusation(culprit, evidence){
     if(culprit === "priya"){
-      return { ok:false, who:"priya", reason:"Priya never had the file. She links, she rants, she chases traffic — but nobody ever sent her the draft, and the copy was made from the original file at 21:47. Wanting the story is not the same as stealing it." };
+      return { ok:false, who:"priya", reason:"Priya never had the file. She links, she rants, she chases traffic — but nobody ever sent her the draft, and the copy was made from the original file at 9.47 PM. Wanting the story is not the same as stealing it." };
     }
     if(culprit === "marcus"){
-      return { ok:false, who:"marcus", reason:"Marcus had access, but at 21:47 — the very minute the file was copied — he was on stage at the Blue Room in front of a full room. The crowd is his alibi. Access is not opportunity." };
+      return { ok:false, who:"marcus", reason:"Marcus had access, but at 9.47 PM — the very minute the file was copied — he was on stage at the Blue Room in front of a full room. The crowd is his alibi. Access is not opportunity." };
     }
     if(culprit !== "theo"){
       return { ok:false, who:null, reason:"Name a suspect first." };
@@ -367,7 +367,7 @@ var PFLogic = (function(){
     if(!match){
       return { ok:false, who:"theo", reason:"Theo is the right name, but that evidence doesn't hold up on its own. You need the proof that pins the copy to him: when the file was taken, whose notebook was left behind, and who could possibly have held the draft." };
     }
-    return { ok:true, who:"theo", reason:"It holds. Theo Wray was sent the draft to proofread at 18:03, copied the file at 21:47, and filed it under his pen name, J. Marlowe. The notebook, the metadata and the timeline all point the same way." };
+    return { ok:true, who:"theo", reason:"It holds. Theo Wray was sent the draft to proofread at 6.03 PM, copied the file at 9.47 PM, and filed it under his pen name, J. Marlowe. The notebook, the metadata and the timeline all point the same way." };
   }
   return { HEADLINE:HEADLINE, TIMELINE:TIMELINE, SUBEDIT_WRONG:SUBEDIT_WRONG, SUBEDIT_RIGHT:SUBEDIT_RIGHT, DECISIVE:DECISIVE,
            checkHeadline:checkHeadline, checkTimeline:checkTimeline, evaluateAccusation:evaluateAccusation };
@@ -375,11 +375,11 @@ var PFLogic = (function(){
 
 /* ---------------- game state ---------------- */
 var CLUES = {
-  meta:     { name:"CLUE 1 · FILE METADATA",      text:"Jasmine's draft was copied at 21:47 the night before publication — from the original file, not lifted from the published piece." },
+  meta:     { name:"CLUE 1 · FILE METADATA",      text:"Jasmine's draft was copied at 9.47 PM the night before publication — from the original file, not lifted from the published piece." },
   headline: { name:"CLUE 2 · THE SUBHEADING",     text:"The rival post kept Jasmine's subheading word for word. Whoever filed it was working from her draft, not rewriting from memory." },
-  barman:   { name:"CLUE 3 · THE BARMAN'S STORY", text:"At 21:52, someone sat at the Blue Room bar photographing printed pages of a draft — five minutes after the file was copied." },
+  barman:   { name:"CLUE 3 · THE BARMAN'S STORY", text:"At 9.52 PM, someone sat at the Blue Room bar photographing printed pages of a draft — five minutes after the file was copied." },
   notebook: { name:"CLUE 4 · THE NOTEBOOK",       text:"A left-behind notebook from the record shop: proofreader's marks in the margins, and the initials T.W. inside the cover." },
-  timeline: { name:"CLUE 5 · ONLY THREE PEOPLE",  text:"Only three people ever held the draft: Jasmine, Marcus — who was on stage at 21:47 in front of a crowd — and Theo, who was sent it to proofread." }
+  timeline: { name:"CLUE 5 · ONLY THREE PEOPLE",  text:"Only three people ever held the draft: Jasmine, Marcus — who was on stage at 9.47 PM in front of a crowd — and Theo, who was sent it to proofread." }
 };
 var CLUE_ORDER = ["meta","headline","barman","notebook","timeline"];
 var state = {
@@ -425,15 +425,15 @@ var VOICE_MAP = {
 "DAN\u0001Agency rules, though. We don't accuse anybody until the evidence holds up. Where do we start?": "v003",
 "JASMINE\u0001With the draft itself. Everything leaves a trace — we just have to read the traces in the right order.": "v004",
 "MUM (ON THE PHONE)\u0001And eat something first, all of you. Detectives cannot think on empty stomachs. That is not a hint, that is a mother's ruling.": "v005",
-"JASMINE\u0001Already done. The draft file told us what it knows: copied at 21:47. It's in the notebook.": "v006",
+"JASMINE\u0001Already done. The draft file told us what it knows: copied at 9.47 PM. It's in the notebook.": "v006",
 "JASMINE\u0001Before anything else, I want my own draft back in shape. The copy on this laptop got garbled somewhere along the way.": "v007",
 "DAN\u0001Five words in this paragraph are just… wrong. Wrong like they were swapped by someone in a hurry.": "v008",
 "JASMINE\u0001Tap each wrong word to put the right one back. Read it aloud — your ear knows my sentences.": "v009",
 "MUM (ON THE PHONE)\u0001Love, the wrong words stick out like a wrong note in a quiet room. Read it out loud, slowly. Your ear will trip over every one of them.": "v010",
 "JASMINE\u0001There it is. My paragraph, breathing again.": "v011",
-"DAN\u0001And look — while you were fixing it, I checked the file's history. This draft was copied. Last night. 21:47.": "v012",
-"DAVID\u0001Twenty-one forty-seven. I was soundchecking. You were home. So who was holding your file at 21:47?": "v013",
-"JASMINE\u0001Notebook it. Clue one: the copy was made from the original file — at 21:47.": "v014",
+"DAN\u0001And look — while you were fixing it, I checked the file's history. This draft was copied. Last night. 9.47 PM.": "v012",
+"DAVID\u0001Nine forty-seven PM. I was soundchecking. You were home. So who was holding your file at 9.47 PM?": "v013",
+"JASMINE\u0001Log it in the notebook. Clue one: the copy was made from the original file — at 9.47 PM.": "v014",
 "DAN\u0001Already done. The rival post kept your subheading word for word. It's in the notebook.": "v015",
 "JASMINE\u0001Look at the rival post. New headline on top — clumsy, not mine. But scroll down…": "v016",
 "DAN\u0001The subheading. That's yours. Word for word. They didn't even change a comma.": "v017",
@@ -442,16 +442,16 @@ var VOICE_MAP = {
 "JASMINE\u0001THE BAND PLAYED SWEETLY UNTIL THE LIGHTS CAME UP. Mine. Every word.": "v020",
 "DAN\u0001And the subheading under 'J. Marlowe's' version is identical to yours. Not similar. Identical.": "v021",
 "DAVID\u0001You don't copy a subheading from memory. You copy it from the file.": "v022",
-"JASMINE\u0001Notebook it. Clue two: whoever filed that post was working from my draft itself.": "v023",
+"JASMINE\u0001Log it in the notebook. Clue two: whoever filed that post was working from my draft itself.": "v023",
 "DAN\u0001That's not it. That reads like a Marlowe headline, not a Piakan one. Take words back and try again.": "v024",
-"ELLIS, THE BARMAN\u0001Already told you everything, love. 21:52, bar stool three, photographing pages. It's in your notebook.": "v025",
+"ELLIS, THE BARMAN\u0001Already told you everything, love. 9.52 PM, bar stool three, photographing pages. It's in your notebook.": "v025",
 "ELLIS, THE BARMAN\u0001You want to know about last night? I don't do faces. I do tunes. Somebody at my bar was humming the headliner's melody all wrong.": "v026",
 "DAVID\u0001Then prove we belong to the band. Play them the house warm-up, Ellis — if I can repeat it back, they'll talk.": "v027",
-"ELLIS, THE BARMAN\u0001Five notes. Watch the keys light up, then play them back in order. Get it right and I'll tell you what stool three was doing at 21:52.": "v028",
+"ELLIS, THE BARMAN\u0001Five notes. Watch the keys light up, then play them back in order. Get it right and I'll tell you what stool three was doing at 9.52 PM.": "v028",
 "MUM (ON THE PHONE)\u0001Don't just watch the lights, love — listen with your shoulders, the way David hums it in the kitchen. The tune is the same every time.": "v029",
-"ELLIS, THE BARMAN\u0001That's the band. All right — stool three, last night, 21:52. Somebody sat there photographing pages. Printed pages, with crossings-out in the margins.": "v030",
-"DAVID\u0001Proofreading marks. Five minutes after the file was copied at 21:47.": "v031",
-"JASMINE\u0001Notebook it. Clue three: at 21:52, someone at this bar was photographing a printed draft.": "v032",
+"ELLIS, THE BARMAN\u0001That's the band. All right — stool three, last night, 9.52 PM. Somebody sat there photographing pages. Printed pages, with crossings-out in the margins.": "v030",
+"DAVID\u0001Proofreading marks. Five minutes after the file was copied at 9.47 PM.": "v031",
+"JASMINE\u0001Log it in the notebook. Clue three: at 9.52 PM, someone at this bar was photographing a printed draft.": "v032",
 "ELLIS, THE BARMAN\u0001And tonight? Tonight we play so loud the walls forget. Break a leg, Mr David.": "v033",
 "ELLIS, THE BARMAN\u0001Wrong note. Even I heard that, and I was polishing a glass. Watch it again.": "v034",
 "DAN\u0001Already done. The notebook with the proofreader's marks — T.W. — is in our notebook. Meta.": "v035",
@@ -461,24 +461,24 @@ var VOICE_MAP = {
 "DAN\u0001Five differences. And look what the moved crate was hiding — a notebook, left behind in a hurry.": "v039",
 "JASMINE\u0001Proofreader's marks in the margins. Queries in pencil. And inside the cover… initials. T.W.": "v040",
 "DAVID\u0001T.W. Who do we know with those initials and a reason to be in a record shop after closing?": "v041",
-"JASMINE\u0001Notebook it. Clue four: a proofreader's notebook, initialled T.W., left at the scene.": "v042",
+"JASMINE\u0001Log it in the notebook. Clue four: a proofreader's notebook, initialled T.W., left at the scene.": "v042",
 "JASMINE\u0001Already done. Only three people ever held the draft. It's in the notebook — and it clears Marcus.": "v043",
 "JASMINE\u0001Four moments make last night. Put them in the order they actually happened, and the shape of the thing appears.": "v044",
 "DAN\u0001Tap the events in order — first to last. Tap a numbered one to take it back.": "v045",
 "MUM (ON THE PHONE)\u0001Start with what you did first, darling. You sent the draft out — and then the night did the rest, one timestamp at a time.": "v046",
-"JASMINE\u000118:03, I send it for proofreading. 21:47, the file is copied. 21:52, pages photographed at the bar. 07:15, the post goes live.": "v047",
-"DAN\u0001And here's what the order proves: only three people ever held that draft. You. Theo, who got it at 18:03. And Marcus.": "v048",
-"DAVID\u0001Marcus was on my stage at 21:47, in front of two hundred people, missing a cue I will tease him about forever. He couldn't have copied anything.": "v049",
-"JASMINE\u0001Notebook it. Clue five: only three people held the draft — and one of them has an audience for an alibi.": "v050",
+"JASMINE\u00016.03 PM, I send it for proofreading. 9.47 PM, the file is copied. 9.52 PM, pages photographed at the bar. 7.15 AM, the post goes live.": "v047",
+"DAN\u0001And here's what the order proves: only three people ever held that draft. You. Theo, who got it at 6.03 PM. And Marcus.": "v048",
+"DAVID\u0001Marcus was on my stage at 9.47 PM, in front of two hundred people, missing a cue I will tease him about forever. He couldn't have copied anything.": "v049",
+"JASMINE\u0001Log it in the notebook. Clue five: only three people held the draft — and one of them has an audience for an alibi.": "v050",
 "DAN\u0001That order makes the night impossible. A copy can't be photographed before it's copied. Think in timestamps.": "v051",
-"JASMINE\u0001Theo Wray. You were sent the draft at 18:03 to proofread it. At 21:47 you copied the file. At 21:52 you were at the Blue Room bar, photographing the pages. And at 07:15 you filed my work under your pen name — J. Marlowe.": "v052",
+"JASMINE\u0001Theo Wray. You were sent the draft at 6.03 PM to proofread it. At 9.47 PM you copied the file. At 9.52 PM you were at the Blue Room bar, photographing the pages. And at 7.15 AM you filed my work under your pen name — J. Marlowe.": "v052",
 "THEO (ON THE PHONE)\u0001…The notebook. I knew I'd left the notebook.": "v053",
 "DAN\u0001The metadata, the notebook, the timeline. Three locks, one key.": "v054",
 "DAVID\u0001And tonight, the byline plays the Blue Room. As it should be.": "v055",
 "JASMINE\u0001Wait. Let me hold this up to the light before we say it out loud…": "v056",
 "JASMINE\u0001That doesn't hold up — and we don't accuse on 'doesn't hold up'. Back to the notebook. The right combination is in there.": "v057",
-"DAN\u0001Priya never had the file. She links, she rants, she chases traffic — but nobody ever sent her the draft, and the copy was made from the original file at 21:47. Wanting the story is not the same as stealing it.": "v058",
-"DAN\u0001Marcus had access, but at 21:47 — the very minute the file was copied — he was on stage at the Blue Room in front of a full room. The crowd is his alibi. Access is not opportunity.": "v059",
+"DAN\u0001Priya never had the file. She links, she rants, she chases traffic — but nobody ever sent her the draft, and the copy was made from the original file at 9.47 PM. Wanting the story is not the same as stealing it.": "v058",
+"DAN\u0001Marcus had access, but at 9.47 PM — the very minute the file was copied — he was on stage at the Blue Room in front of a full room. The crowd is his alibi. Access is not opportunity.": "v059",
 "DAN\u0001Name a suspect first.": "v060",
 "DAN\u0001Theo is the right name, but that evidence doesn't hold up on its own. You need the proof that pins the copy to him: when the file was taken, whose notebook was left behind, and who could possibly have held the draft.": "v061"
 };
@@ -700,7 +700,7 @@ function renderHQ(){
 var subeditFixed = {};
 function startSubedit(){
   if(state.clues.meta){
-    say([["JASMINE","Already done. The draft file told us what it knows: copied at 21:47. It's in the notebook."]], null);
+    say([["JASMINE","Already done. The draft file told us what it knows: copied at 9.47 PM. It's in the notebook."]], null);
     return;
   }
   subeditFixed = {};
@@ -735,9 +735,9 @@ function startSubedit(){
           setTimeout(function(){
             awardClue("meta", [
               ["JASMINE","There it is. My paragraph, breathing again."],
-              ["DAN","And look — while you were fixing it, I checked the file's history. This draft was copied. Last night. 21:47."],
-              ["DAVID","Twenty-one forty-seven. I was soundchecking. You were home. So who was holding your file at 21:47?"],
-              ["JASMINE","Notebook it. Clue one: the copy was made from the original file — at 21:47."]
+              ["DAN","And look — while you were fixing it, I checked the file's history. This draft was copied. Last night. 9.47 PM."],
+              ["DAVID","Nine forty-seven PM. I was soundchecking. You were home. So who was holding your file at 9.47 PM?"],
+              ["JASMINE","Log it in the notebook. Clue one: the copy was made from the original file — at 9.47 PM."]
             ]);
           }, 450);
         }
@@ -804,7 +804,7 @@ function startHeadline(){
           ["JASMINE","THE BAND PLAYED SWEETLY UNTIL THE LIGHTS CAME UP. Mine. Every word."],
           ["DAN","And the subheading under 'J. Marlowe's' version is identical to yours. Not similar. Identical."],
           ["DAVID","You don't copy a subheading from memory. You copy it from the file."],
-          ["JASMINE","Notebook it. Clue two: whoever filed that post was working from my draft itself."]
+          ["JASMINE","Log it in the notebook. Clue two: whoever filed that post was working from my draft itself."]
         ]);
       } else {
         var line = document.getElementById('sentenceLine');
@@ -893,13 +893,13 @@ var NOTE_FREQ = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33];
 function startListening(){
   PFAudio.unlock();
   if(state.clues.barman){
-    say([["ELLIS, THE BARMAN","Already told you everything, love. 21:52, bar stool three, photographing pages. It's in your notebook."]], null);
+    say([["ELLIS, THE BARMAN","Already told you everything, love. 9.52 PM, bar stool three, photographing pages. It's in your notebook."]], null);
     return;
   }
   say([
     ["ELLIS, THE BARMAN","You want to know about last night? I don't do faces. I do tunes. Somebody at my bar was humming the headliner's melody all wrong."],
     ["DAVID","Then prove we belong to the band. Play them the house warm-up, Ellis — if I can repeat it back, they'll talk."],
-    ["ELLIS, THE BARMAN","Five notes. Watch the keys light up, then play them back in order. Get it right and I'll tell you what stool three was doing at 21:52."]
+    ["ELLIS, THE BARMAN","Five notes. Watch the keys light up, then play them back in order. Get it right and I'll tell you what stool three was doing at 9.52 PM."]
   ], function(){
     listenSeq = []; listenInput = []; listenBusy = true;
     for(var i=0;i<5;i++){ listenSeq.push(Math.floor(Math.random()*7)); }
@@ -945,9 +945,9 @@ function startListening(){
             listenBusy = true;
             setTimeout(function(){
               awardClue("barman", [
-                ["ELLIS, THE BARMAN","That's the band. All right — stool three, last night, 21:52. Somebody sat there photographing pages. Printed pages, with crossings-out in the margins."],
-                ["DAVID","Proofreading marks. Five minutes after the file was copied at 21:47."],
-                ["JASMINE","Notebook it. Clue three: at 21:52, someone at this bar was photographing a printed draft."],
+                ["ELLIS, THE BARMAN","That's the band. All right — stool three, last night, 9.52 PM. Somebody sat there photographing pages. Printed pages, with crossings-out in the margins."],
+                ["DAVID","Proofreading marks. Five minutes after the file was copied at 9.47 PM."],
+                ["JASMINE","Log it in the notebook. Clue three: at 9.52 PM, someone at this bar was photographing a printed draft."],
                 ["ELLIS, THE BARMAN","And tonight? Tonight we play so loud the walls forget. Break a leg, Mr David."]
               ]);
             }, 500);
@@ -1055,7 +1055,7 @@ function startSpotdiff(){
                 ["DAN","Five differences. And look what the moved crate was hiding — a notebook, left behind in a hurry."],
                 ["JASMINE","Proofreader's marks in the margins. Queries in pencil. And inside the cover… initials. T.W."],
                 ["DAVID","T.W. Who do we know with those initials and a reason to be in a record shop after closing?"],
-                ["JASMINE","Notebook it. Clue four: a proofreader's notebook, initialled T.W., left at the scene."]
+                ["JASMINE","Log it in the notebook. Clue four: a proofreader's notebook, initialled T.W., left at the scene."]
               ]);
             }, 500);
           }
@@ -1095,10 +1095,10 @@ function renderOffice(){
 /* ---- Puzzle (e): timeline logic ---- */
 var tlPicked = [];
 var TL_EVENTS = {
-  email:  "18:03 — Jasmine emails the draft out for proofreading.",
-  copied: "21:47 — The draft file is copied.",
-  photo:  "21:52 — Draft pages are photographed at the Blue Room bar.",
-  live:   "07:15 — The rival post goes live under the name 'J. Marlowe'."
+  email:  "6.03 PM — Jasmine emails the draft out for proofreading.",
+  copied: "9.47 PM — The draft file is copied.",
+  photo:  "9.52 PM — Draft pages are photographed at the Blue Room bar.",
+  live:   "7.15 AM — The rival post goes live under the name 'J. Marlowe'."
 };
 function startTimeline(){
   if(state.clues.timeline){
@@ -1141,10 +1141,10 @@ function startTimeline(){
     document.getElementById('btnCheckTl').addEventListener('click', function(){
       if(PFLogic.checkTimeline(tlPicked)){
         awardClue("timeline", [
-          ["JASMINE","18:03, I send it for proofreading. 21:47, the file is copied. 21:52, pages photographed at the bar. 07:15, the post goes live."],
-          ["DAN","And here's what the order proves: only three people ever held that draft. You. Theo, who got it at 18:03. And Marcus."],
-          ["DAVID","Marcus was on my stage at 21:47, in front of two hundred people, missing a cue I will tease him about forever. He couldn't have copied anything."],
-          ["JASMINE","Notebook it. Clue five: only three people held the draft — and one of them has an audience for an alibi."]
+          ["JASMINE","6.03 PM, I send it for proofreading. 9.47 PM, the file is copied. 9.52 PM, pages photographed at the bar. 7.15 AM, the post goes live."],
+          ["DAN","And here's what the order proves: only three people ever held that draft. You. Theo, who got it at 6.03 PM. And Marcus."],
+          ["DAVID","Marcus was on my stage at 9.47 PM, in front of two hundred people, missing a cue I will tease him about forever. He couldn't have copied anything."],
+          ["JASMINE","Log it in the notebook. Clue five: only three people held the draft — and one of them has an audience for an alibi."]
         ]);
       } else {
         var list = document.getElementById('tlList');
@@ -1170,7 +1170,7 @@ function renderNotebook(){
 
 /* ================= suspects & accusation ================= */
 var SUSPECTS = [
-  { id:"theo",   name:"Theo Wray — the sub-editor",     motive:"Freelance sub-editor. Jasmine sent him the draft at 18:03 to proofread. Quiet, broke, and — colleagues whisper — tired of fixing other people's sentences for a flat fee. Publishes 'bits and pieces' under a pen name." },
+  { id:"theo",   name:"Theo Wray — the sub-editor",     motive:"Freelance sub-editor. Jasmine sent him the draft at 6.03 PM to proofread. Quiet, broke, and — colleagues whisper — tired of fixing other people's sentences for a flat fee. Publishes 'bits and pieces' under a pen name." },
   { id:"priya",  name:"Priya Shah — the rival blogger", motive:"Runs the rival site where the piece appeared. Chases traffic hard and has form for 'borrowing' other writers' angles. Motive: a Piakan piece is worth a month of her usual clicks." },
   { id:"marcus", name:"Marcus Bell — the intern",       motive:"Intern at the magazine. Had legitimate access to the shared draft folder and every reason to impress somebody. Was at the Blue Room last night — in David's band, on stage." }
 ];
@@ -1221,7 +1221,7 @@ function renderSuspects(){
       if(result.ok){
         state.caseClosed = true;
         say([
-          ["JASMINE","Theo Wray. You were sent the draft at 18:03 to proofread it. At 21:47 you copied the file. At 21:52 you were at the Blue Room bar, photographing the pages. And at 07:15 you filed my work under your pen name — J. Marlowe."],
+          ["JASMINE","Theo Wray. You were sent the draft at 6.03 PM to proofread it. At 9.47 PM you copied the file. At 9.52 PM you were at the Blue Room bar, photographing the pages. And at 7.15 AM you filed my work under your pen name — J. Marlowe."],
           ["THEO (ON THE PHONE)","…The notebook. I knew I'd left the notebook."],
           ["DAN","The metadata, the notebook, the timeline. Three locks, one key."],
           ["DAVID","And tonight, the byline plays the Blue Room. As it should be."]
