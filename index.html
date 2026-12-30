@@ -505,6 +505,33 @@ var PFVoice = (function(){
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
   }
+  var preloaded = false;
+  function preloadAll(){
+    if(preloaded) return; preloaded = true;
+    try{
+      var seen = {};
+      for(var k in VOICE_MAP){
+        var id = VOICE_MAP[k];
+        if(id && !seen[id]){
+          seen[id] = true;
+          var a = new Audio();
+          a.preload = 'auto';
+          a.src = 'audio/' + id + '.mp3';
+        }
+      }
+      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3';
+    }catch(e){}
+  }
+  function playWin(){
+    if(!on) return;
+    var a = ensure();
+    try{
+      a.pause();
+      a.src = 'audio/win.mp3';
+      var p = a.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
   function setOn(v){
     on = !!v;
     try{ localStorage.setItem('pfVoice', on ? 'on' : 'off'); }catch(e){}
@@ -513,9 +540,10 @@ var PFVoice = (function(){
     if(b){ b.textContent = on ? 'Voice: On' : 'Voice: Off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   }
   function isOn(){ return on; }
-  return { playFor:playFor, stop:stop, setOn:setOn, isOn:isOn };
+  return { playFor:playFor, playWin:playWin, preloadAll:preloadAll, stop:stop, setOn:setOn, isOn:isOn };
 })();
 (function(){
+  PFVoice.preloadAll();
   var b = document.getElementById('btnVoice');
   if(b){
     b.textContent = PFVoice.isOn() ? 'Voice: On' : 'Voice: Off';
@@ -1243,6 +1271,7 @@ function openSuspects(){
 
 /* ================= ending ================= */
 function renderEnding(){
+  PFVoice.playWin();
   stageEl.innerHTML =
     '<div class="titleCard">' +
       '<div class="kicker">THE PIAKAN FILES</div>' +
