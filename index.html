@@ -556,7 +556,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/' + id + '.mp3?v=5';
+      a.src = 'audio/' + id + '.mp3?v=6';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -572,12 +572,12 @@ var PFVoice = (function(){
           seen[id] = true;
           var a = new Audio();
           a.preload = 'auto';
-          a.src = 'audio/' + id + '.mp3?v=5';
+          a.src = 'audio/' + id + '.mp3?v=6';
         }
       }
-      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=5';
-      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=5';
-      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=5';
+      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=6';
+      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=6';
+      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=6';
     }catch(e){}
   }
   var loopEl = null;
@@ -589,7 +589,7 @@ var PFVoice = (function(){
         loopEl.preload = 'auto';
         loopEl.loop = true;
         loopEl.volume = 0.35;
-        loopEl.src = 'audio/loop-blueroom.mp3?v=5';
+        loopEl.src = 'audio/loop-blueroom.mp3?v=6';
       }
       if(loopEl.paused){
         var p = loopEl.play();
@@ -604,7 +604,7 @@ var PFVoice = (function(){
     if(!on) return;
     try{
       var a = new Audio();
-      a.src = 'audio/' + name + '.mp3?v=5';
+      a.src = 'audio/' + name + '.mp3?v=6';
       a.volume = 0.8;
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
@@ -617,7 +617,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/win.mp3?v=5';
+      a.src = 'audio/win.mp3?v=6';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -1613,7 +1613,7 @@ var VOICE_MAP2 = {
   "DAN\u0001Tap the words in order, and the sentence will sort itself out. Probably.": "w046",
   "JASMINE\u0001\"Lily waved from the steps while Dad carried the wrong black bag.\" That is the whole case, in one line.": "w047",
   "DAVID\u0001Dad carried the wrong bag. Sam carried Dad's bag. Nobody stole anything.": "w048",
-  "MUM (ON THE PHONE)\u0001Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice.": "w049",
+  "MUM (ON THE PHONE)\u0001Start in the morning, love — the tour leaves first, then the photograph. Lunch comes before the lobby — the bag cannot vanish twice.": "w049",
   "DAN\u0001Tap each moment in the order it happened. No rushing, no guessing, no jazz hands.": "w050",
   "JASMINE\u0001Nine twelve, eleven forty-seven, one oh five, three twenty-eight, four oh two, six nineteen.": "w051",
   "DAN\u0001Look at that order. The bag was still with Dad at lunch, so it was not lost on the tour.": "w052",
@@ -1638,7 +1638,7 @@ function preload2(){
         seen2[id] = true;
         var a = new Audio();
         a.preload = 'auto';
-        a.src = 'audio/' + id + '.mp3?v=5';
+        a.src = 'audio/' + id + '.mp3?v=6';
       }
     }
   }catch(e){}
@@ -1653,7 +1653,7 @@ var TECHDEN2 = [["DAN", "Right, I have enlarged the photograph about a thousand 
 var HOTEL2 = [["JASMINE", "Mrs Whitfield, thank you for speaking to us. We are looking for a bag lost in 2006."], ["ELEANOR WHITFIELD", "Room 214, the Mrakpor family. I remember the camcorder. Your father filmed my desk plant."], ["DAN", "Did anyone hand in a black bag that afternoon?"], ["ELEANOR WHITFIELD", "No, dear. But Mr Carter signed out a black bag at 3.28 PM. He said it was his tour kit."], ["DAVID", "He took the wrong bag. He must have picked up Dad's by mistake."], ["JASMINE", "And he left a note with you, Mrs Whitfield. \"Wrong bag — will return it.\""], ["JASMINE", "Log it in the notebook."]];
 var HEADLINE_IN2 = [["JASMINE", "The last diary page is a mess. The words are all there, but they have been swapped around."], ["MUM (ON THE PHONE)", "Start where Lily is waving, love — the steps, not the story."], ["DAN", "Tap the words in order, and the sentence will sort itself out. Probably."]];
 var HEADLINE_OK2 = [["JASMINE", "\"Lily waved from the steps while Dad carried the wrong black bag.\" That is the whole case, in one line."], ["DAVID", "Dad carried the wrong bag. Sam carried Dad's bag. Nobody stole anything."]];
-var TIMELINE_IN2 = [["MUM (ON THE PHONE)", "Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice."], ["DAN", "Tap each moment in the order it happened. No rushing, no guessing, no jazz hands."]];
+var TIMELINE_IN2 = [["MUM (ON THE PHONE)", "Start in the morning, love — the tour leaves first, then the photograph. Lunch comes before the lobby — the bag cannot vanish twice."], ["DAN", "Tap each moment in the order it happened. No rushing, no guessing, no jazz hands."]];
 var TIMELINE_OK2 = [["JASMINE", "Nine twelve, eleven forty-seven, one oh five, three twenty-eight, four oh two, six nineteen."], ["DAN", "Look at that order. The bag was still with Dad at lunch, so it was not lost on the tour."], ["DAN", "Sam took it at twenty-eight minutes past three, before the family left at four oh two."], ["JASMINE", "He took it by mistake, opened it at home, and tried to return it. That is not a theft. That is a mix-up."]];
 var ACCUSE_IN2 = [["JASMINE", "Three suspects, three pieces of evidence. Choose the person, and choose the proof."]];
 var ACCUSE_OK2 = [["JASMINE", "Sam Carter took the wrong black bag at 3.28 PM, and Lily, his daughter, was the face in the photograph."], ["SAM CARTER", "I have kept that tape safe for twenty years. I am so sorry it took this long to bring it home."]];
@@ -2035,12 +2035,12 @@ function startHeadline2(){
 /* ---- Case 2 puzzle: the day's timeline ---- */
 var tlPicked2 = [];
 var TL_EVENTS2 = {
-  leave:   "9.12 AM — The City Tours group leaves the Hotel Meridian.",
-  photo2:  "11.47 AM — The family photograph is taken on the museum steps.",
-  lunch:   "1.05 PM — Lunch in the museum café; Dad still has the camcorder bag.",
-  signout: "3.28 PM — Sam Carter signs out a black bag from the hotel lobby.",
-  airport: "4.02 PM — The Mrakpor family leaves for the airport and realises the bag is missing.",
-  opens:   "6.19 PM — Sam opens the bag at home, finds the Mrakpor tape, and writes his note."
+  leave:   "9.12 AM · MORNING — The City Tours group leaves the Hotel Meridian.",
+  photo2:  "11.47 AM · LATE MORNING — The family photograph is taken on the museum steps.",
+  lunch:   "1.05 PM · LUNCHTIME — Lunch in the museum café; Dad still has the camcorder bag.",
+  signout: "3.28 PM · AFTERNOON — Sam Carter signs out a black bag from the hotel lobby.",
+  airport: "4.02 PM · AFTERNOON — The Mrakpor family leaves for the airport and realises the bag is missing.",
+  opens:   "6.19 PM · EVENING — Sam opens the bag at home, finds the Mrakpor tape, and writes his note."
 };
 function startTimeline2(){
   if(state2.timelineDone) return;
@@ -2048,13 +2048,13 @@ function startTimeline2(){
   say(TIMELINE_IN2, function(){
     var order = ["signout","lunch","opens","leave","airport","photo2"];
     var html = '<div class="puzzle"><h3>The Day, In Order</h3>' +
-      '<div class="puzzleSub">Tap the six events in the order they happened.</div><div class="tlList" id="tlList2">';
+      '<div class="puzzleSub">Tap the six events in the order they happened — morning to evening.</div><div class="tlList" id="tlList2">';
     order.forEach(function(id){
       html += '<button class="tlCard" data-tl2="' + id + '">' + TL_EVENTS2[id] + '</button>';
     });
     html += '</div><div class="puzzleBar"><span class="prog" id="tlProg2">0 OF 6 PLACED</span>' +
       '<span><button class="btn" id="btnCheckTl2">Check the order</button>' +
-      mumButton("Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice.") + '</span></div></div>';
+      mumButton("Start in the morning, love — the tour leaves first, then the photograph. Lunch comes before the lobby — the bag cannot vanish twice.") + '</span></div></div>';
     document.getElementById('puzzleZone').innerHTML = html;
     function refreshTl2(){
       stageEl.querySelectorAll('[data-tl2]').forEach(function(card){
@@ -2080,6 +2080,9 @@ function startTimeline2(){
         saveGame2();
         say(TIMELINE_OK2, function(){ renderMap2(); });
       } else {
+        var right = 0;
+        for(var i=0;i<tlPicked2.length;i++){ if(tlPicked2[i] === PFLogic2.TIMELINE2[i]) right++; }
+        document.getElementById('tlProg2').textContent = right + ' OF 6 IN THE RIGHT PLACE';
         var list = document.getElementById('tlList2');
         list.classList.remove('shake'); void list.offsetWidth; list.classList.add('shake');
       }
