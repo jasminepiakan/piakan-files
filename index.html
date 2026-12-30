@@ -15,7 +15,7 @@
   #topbar{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; padding:8px 2px;}
   #topbar .brand{font-family:Georgia,serif; font-size:19px; letter-spacing:.5px;}
   #topbar .brand small{display:block; font-family:"Courier New",monospace; font-size:10px; letter-spacing:2px; opacity:.7;}
-  .tbtn{background:var(--panel2); color:var(--cream); border:2px solid #3a4a56; border-radius:999px; padding:8px 14px; font-size:13px; cursor:pointer;}
+  .tbtn{background:var(--panel2); color:var(--cream); border:2px solid #3a4a56; border-radius:999px; padding:12px 14px; font-size:13px; cursor:pointer;}
   .tbtn:active{background:var(--teal);}
   .tbtn .count{color:var(--gold); font-weight:bold;}
   .tbtn.on{background:var(--teal); border-color:var(--gold); color:#fff;}
@@ -55,11 +55,11 @@
   .puzzleBar{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px;}
   .prog{font-family:"Courier New",monospace; font-size:12px; letter-spacing:1px;}
   .subeditText{font-size:17px; line-height:1.9; font-family:Georgia,serif; background:#fffdf4; border:1px solid #d8cdaa; border-radius:8px; padding:14px 16px;}
-  .w{border-bottom:2px dotted #b03030; cursor:pointer; padding:0 2px; border-radius:3px;}
+  .w{border-bottom:2px dotted #b03030; cursor:pointer; padding:3px 4px; margin:0 -2px; border-radius:3px;}
   .w:hover{background:#ffe9a8;}
   .w.fixed{border-bottom:2px solid var(--teal); color:var(--teal-dark); font-weight:bold; cursor:default; background:#e2f2ec;}
   .wordBank{display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;}
-  .wordChip{background:var(--ink); color:var(--cream); border:none; border-radius:8px; padding:10px 14px; font-size:15px; font-family:"Courier New",monospace; letter-spacing:1px; cursor:pointer;}
+  .wordChip{background:var(--ink); color:var(--cream); border:none; border-radius:8px; padding:12px 14px; font-size:15px; font-family:"Courier New",monospace; letter-spacing:1px; cursor:pointer;}
   .wordChip.used{opacity:.25; pointer-events:none;}
   .sentenceLine{min-height:52px; background:#fffdf4; border:1px solid #d8cdaa; border-radius:8px; padding:10px 12px; font-family:Georgia,serif; font-size:17px; line-height:1.6;}
   .sentenceLine .placed{background:#e2f2ec; border-radius:4px; padding:0 4px; margin-right:4px; cursor:pointer;}
@@ -281,6 +281,12 @@
     .tlCard{font-size:13px; padding:6px 10px;}
     .stamp{font-size:15px; padding:6px 14px;}
     footer{margin-top:6px;}
+    .titleCard{height:auto; min-height:100%; justify-content:flex-start;}
+  }
+  /* small phones: slimmer dialogue so it covers less of the scene */
+  @media (max-width:560px){
+    .dlgPortrait{flex:0 0 44px; width:44px; height:44px;}
+    #dialogue .line{font-size:15.5px;}
   }
   /* --- engine upgrades: gentle animation (transform/opacity only) --- */
   #stage.stageIn{animation:pfStageFade .3s ease both;}
@@ -550,7 +556,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/' + id + '.mp3?v=3';
+      a.src = 'audio/' + id + '.mp3?v=4';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -566,12 +572,12 @@ var PFVoice = (function(){
           seen[id] = true;
           var a = new Audio();
           a.preload = 'auto';
-          a.src = 'audio/' + id + '.mp3?v=3';
+          a.src = 'audio/' + id + '.mp3?v=4';
         }
       }
-      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=3';
-      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=1';
-      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=1';
+      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=4';
+      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=4';
+      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=4';
     }catch(e){}
   }
   var loopEl = null;
@@ -583,7 +589,7 @@ var PFVoice = (function(){
         loopEl.preload = 'auto';
         loopEl.loop = true;
         loopEl.volume = 0.35;
-        loopEl.src = 'audio/loop-blueroom.mp3?v=1';
+        loopEl.src = 'audio/loop-blueroom.mp3?v=4';
       }
       if(loopEl.paused){
         var p = loopEl.play();
@@ -598,7 +604,7 @@ var PFVoice = (function(){
     if(!on) return;
     try{
       var a = new Audio();
-      a.src = 'audio/' + name + '.mp3?v=1';
+      a.src = 'audio/' + name + '.mp3?v=4';
       a.volume = 0.8;
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
@@ -611,7 +617,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/win.mp3?v=3';
+      a.src = 'audio/win.mp3?v=4';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -1440,6 +1446,790 @@ renderNotebook();
 renderSuspects();
 if(state.caseClosed) renderEnding();
 else renderTitle();
+</script>
+<script>
+/* Case 2 integration: capture Case 1's title and portrait renderers before
+   Case 2 wraps them (Case 1 code itself is unchanged). */
+var PF_renderTitle1 = renderTitle;
+var PF_portraitFor1 = portraitFor;
+</script>
+<script>
+/* ============================================================
+   THE PIAKAN FILES — Case 2: The Washington Tape
+   Added alongside Case 1 (which is untouched). Case 2 reuses the
+   Case 1 engine: dialogue system, PFVoice, panels and CSS.
+   ============================================================ */
+var PF_CASE = 1;
+
+/* ---------------- Case 2 logic (pure, testable) ---------------- */
+var PFLogic2 = (function(){
+  var HEADLINE2 = ["Lily","waved","from","the","steps","while","Dad","carried","the","wrong","black","bag."];
+  var TIMELINE2 = ["leave","photo2","lunch","signout","airport","opens"];
+  var DECISIVE2 = ["evA","evB","evC"];
+  function checkHeadline2(arr){
+    if(!arr || arr.length !== HEADLINE2.length) return false;
+    for(var i=0;i<HEADLINE2.length;i++){ if(arr[i] !== HEADLINE2[i]) return false; }
+    return true;
+  }
+  function checkTimeline2(arr){
+    if(!arr || arr.length !== TIMELINE2.length) return false;
+    for(var i=0;i<TIMELINE2.length;i++){ if(arr[i] !== TIMELINE2[i]) return false; }
+    return true;
+  }
+  function evaluateAccusation2(culprit, evidence){
+    if(culprit === "eleanor"){
+      return { ok:false, who:"eleanor", reason:"Not Eleanor. Her lost-property log lists no black bag, and she was the one who kept Sam's note." };
+    }
+    if(culprit === "marcus"){
+      return { ok:false, who:"marcus", reason:"Not Marcus. His receipt is for a red bag, and the bag in the photograph is black." };
+    }
+    if(culprit !== "sam"){
+      return { ok:false, who:null, reason:"" };
+    }
+    var ev = (evidence || []).slice().sort();
+    var need = DECISIVE2.slice().sort();
+    var match = ev.length === need.length;
+    if(match){ for(var i=0;i<need.length;i++){ if(ev[i] !== need[i]){ match = false; break; } } }
+    if(!match){
+      return { ok:false, who:"sam", reason:"And that diary page blaming the hotel does not count. It is torn, angry, and wrong about the time." };
+    }
+    return { ok:true, who:"sam", reason:"" };
+  }
+  return { HEADLINE2:HEADLINE2, TIMELINE2:TIMELINE2, DECISIVE2:DECISIVE2,
+           checkHeadline2:checkHeadline2, checkTimeline2:checkTimeline2, evaluateAccusation2:evaluateAccusation2 };
+})();
+
+/* ---------------- Case 2 state ---------------- */
+var CLUES2 = {
+  photo:   { name:"CLUE 1 · THE TORN PHOTOGRAPH",       text:"Date stamp, 14 August 2006, and a girl in a red ribbon." },
+  keytag:  { name:"CLUE 2 · THE HOTEL KEY TAG",         text:"\"Hotel Meridian, Room 214\"." },
+  route:   { name:"CLUE 3 · THE TOUR GUIDE'S ROUTE",    text:"The library guide matches the steps in the photograph." },
+  badge:   { name:"CLUE 4 · THE ENLARGED BADGE",        text:"\"SAM — City Tours\", and Sam's identical black bag." },
+  signout: { name:"CLUE 5 · THE LOBBY SIGNING-OUT BOOK", text:"Sam signed out a black bag at 3.28 PM." }
+};
+var CLUE_ORDER2 = ["photo","keytag","route","badge","signout"];
+var state2 = {
+  clues:{ photo:false, keytag:false, route:false, badge:false, signout:false },
+  visited:{},
+  introDone:false,
+  caseClosed:false,
+  headlineDone:false,
+  timelineDone:false
+};
+function clueCount2(){ var n=0; for(var k in state2.clues){ if(state2.clues[k]) n++; } return n; }
+function allClues2(){ return clueCount2() === 5; }
+function case2Ready(){ return allClues2() && state2.headlineDone && state2.timelineDone; }
+function case2Progress(){ var n = clueCount2(); if(state2.headlineDone) n++; if(state2.timelineDone) n++; return n; }
+
+/* ---------------- Case 2 saved progress (localStorage) ---------------- */
+var SAVE_KEY2 = 'pfSave2';
+function saveGame2(){
+  try{
+    localStorage.setItem(SAVE_KEY2, JSON.stringify({
+      clues: state2.clues,
+      visited: state2.visited,
+      introDone: state2.introDone,
+      caseClosed: state2.caseClosed,
+      headlineDone: state2.headlineDone,
+      timelineDone: state2.timelineDone
+    }));
+  }catch(e){}
+}
+function loadSave2(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY2);
+    if(!raw) return null;
+    var d = JSON.parse(raw);
+    if(!d || typeof d !== 'object') return null;
+    return d;
+  }catch(e){ return null; }
+}
+function wipeSave2(){
+  try{ localStorage.removeItem(SAVE_KEY2); }catch(e){}
+}
+function resetGame2(){
+  state2.clues = { photo:false, keytag:false, route:false, badge:false, signout:false };
+  state2.visited = {}; state2.caseClosed = false; state2.introDone = false;
+  state2.headlineDone = false; state2.timelineDone = false;
+  accusePick2 = null; accuseEvidence2 = [];
+  wipeSave2();
+  refreshTopbar2(); renderNotebook2(); renderSuspects2(); renderTitle2();
+}
+function resumeButtons2(){
+  var sv = loadSave2();
+  if(!sv || !sv.introDone || sv.caseClosed) return '';
+  return '<p class="story" style="margin-top:14px;"><strong>Case in progress:</strong> ' + clueCount2() + ' of 5 clues found.</p>' +
+         '<p><button class="btn gold" id="btnContinue2">Continue the case</button> ' +
+         '<button class="btn ghost" id="btnFresh2">Start again</button></p>';
+}
+
+/* ---------------- Case 2 voice lines (w-series) ---------------- */
+var VOICE_MAP2 = {
+  "JASMINE\u0001Twenty years is a long time to lose a bag, and even longer to lose a face.": "w001",
+  "DAN\u0001It turned up in the loft, Jas. Mum found it in a box marked \"Washington — do not throw away.\"": "w002",
+  "JASMINE\u0001Somebody wrote that in very firm biro. Somebody else ignored it for twenty years.": "w003",
+  "DAVID\u0001That somebody was probably me. I was looking for my old trumpet case.": "w004",
+  "JASMINE\u0001Look at the background, both of you. Who is that girl, and why is she waving at us?": "w005",
+  "DAN\u0001Dust, old suitcases, and one very smug spider. Classic Piakan loft.": "w006",
+  "JASMINE\u0001The photograph was tucked inside the camera case. The case came home. The camcorder did not.": "w007",
+  "DAVID\u0001I remember Dad carrying that bag everywhere. He filmed everything, including lunch.": "w008",
+  "JASMINE\u0001Turn the photograph over. There is a date stamp, and half a sentence in Mum's handwriting.": "w009",
+  "DAN\u0001Fourteenth of August, 2006. And \"Lily, on the steps —\" and then it tears off.": "w010",
+  "JASMINE\u0001So the girl has a name, or half of one. Lily. On the steps. In Washington.": "w011",
+  "DAVID\u0001I do not remember a Lily. I remember a very long queue and a very hot day.": "w012",
+  "JASMINE\u0001Log it in the notebook.": "w013",
+  "JASMINE\u0001Mum kept the travel diary on the kitchen shelf, next to the recipe books.": "w014",
+  "DAN\u0001It smells of gravy and old plane tickets. I love this house.": "w015",
+  "DAVID\u0001Page forty-one. \"Hotel Meridian. Room 214. Dad has the bag. Again.\"": "w016",
+  "JASMINE\u0001And tucked inside the diary, a hotel key tag. Room 214, Hotel Meridian.": "w017",
+  "DAN\u0001So the bag was last seen at the hotel, not on the street. That narrows it down nicely.": "w018",
+  "DAVID\u0001Mum wrote, \"Ask the lady at the desk. She remembers everything.\"": "w019",
+  "JASMINE\u0001The lady at the desk is Eleanor Whitfield. She still works there, apparently.": "w020",
+  "JASMINE\u0001Log it in the notebook.": "w021",
+  "DAN\u0001Why are we in the library? We have the internet at home, Jas.": "w022",
+  "JASMINE\u0001Because the library has the 2006 Washington guidebook, and the internet has opinions.": "w023",
+  "DAVID\u0001The tour in the photograph starts at the museum steps. Same railings, same lamp posts.": "w024",
+  "JASMINE\u0001The guide lists one company for that morning tour: City Tours, guide Sam Carter.": "w025",
+  "DAN\u0001One guide, one group, one very hot day. And one girl in a red ribbon.": "w026",
+  "DAVID\u0001If Lily was on the tour, she was with the guide. She was not a stranger at all.": "w027",
+  "JASMINE\u0001Log it in the notebook.": "w028",
+  "DAN\u0001Right, I have enlarged the photograph about a thousand times. My laptop is now very warm.": "w029",
+  "JASMINE\u0001And very useful, for once. What can you see?": "w030",
+  "DAN\u0001The girl's ribbon matches the ribbon on the guide's bag. And look at his name badge.": "w031",
+  "JASMINE\u0001\"SAM — City Tours.\" Sam Carter. The man in the middle of our family photograph.": "w032",
+  "DAVID\u0001And behind him, a black bag, just like Dad's. Two identical bags, one very busy lobby.": "w033",
+  "DAN\u0001I found Sam's old tour photograph online too. Same bag, same badge, same smile.": "w034",
+  "JASMINE\u0001So Lily was Sam's daughter, tagging along for the day. She was waving at her dad.": "w035",
+  "JASMINE\u0001Log it in the notebook.": "w036",
+  "JASMINE\u0001Mrs Whitfield, thank you for speaking to us. We are looking for a bag lost in 2006.": "w037",
+  "ELEANOR WHITFIELD\u0001Room 214, the Mrakpor family. I remember the camcorder. Your father filmed my desk plant.": "w038",
+  "DAN\u0001Did anyone hand in a black bag that afternoon?": "w039",
+  "ELEANOR WHITFIELD\u0001No, dear. But Mr Carter signed out a black bag at 3.28 PM. He said it was his tour kit.": "w040",
+  "DAVID\u0001He took the wrong bag. He must have picked up Dad's by mistake.": "w041",
+  "JASMINE\u0001And he left a note with you, Mrs Whitfield. \"Wrong bag — will return it.\"": "w042",
+  "JASMINE\u0001Log it in the notebook.": "w043",
+  "JASMINE\u0001The last diary page is a mess. The words are all there, but they have been swapped around.": "w044",
+  "MUM (ON THE PHONE)\u0001Start where Lily is waving, love — the steps, not the story.": "w045",
+  "DAN\u0001Tap the words in order, and the sentence will sort itself out. Probably.": "w046",
+  "JASMINE\u0001\"Lily waved from the steps while Dad carried the wrong black bag.\" That is the whole case, in one line.": "w047",
+  "DAVID\u0001Dad carried the wrong bag. Sam carried Dad's bag. Nobody stole anything.": "w048",
+  "MUM (ON THE PHONE)\u0001Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice.": "w049",
+  "DAN\u0001Tap each moment in the order it happened. No rushing, no guessing, no jazz hands.": "w050",
+  "JASMINE\u0001Nine twelve, eleven forty-seven, one oh five, three twenty-eight, four oh two, six nineteen.": "w051",
+  "DAN\u0001Look at that order. The bag was still with Dad at lunch, so it was not lost on the tour.": "w052",
+  "DAN\u0001Sam took it at twenty-eight minutes past three, before the family left at four oh two.": "w053",
+  "JASMINE\u0001He took it by mistake, opened it at home, and tried to return it. That is not a theft. That is a mix-up.": "w054",
+  "JASMINE\u0001Three suspects, three pieces of evidence. Choose the person, and choose the proof.": "w055",
+  "DAN\u0001Not Eleanor. Her lost-property log lists no black bag, and she was the one who kept Sam's note.": "w056",
+  "DAN\u0001Not Marcus. His receipt is for a red bag, and the bag in the photograph is black.": "w057",
+  "DAN\u0001And that diary page blaming the hotel does not count. It is torn, angry, and wrong about the time.": "w058",
+  "JASMINE\u0001Sam Carter took the wrong black bag at 3.28 PM, and Lily, his daughter, was the face in the photograph.": "w059",
+  "SAM CARTER\u0001I have kept that tape safe for twenty years. I am so sorry it took this long to bring it home.": "w060"
+};
+for(var vk in VOICE_MAP2){ VOICE_MAP[vk] = VOICE_MAP2[vk]; }
+var preloaded2 = false;
+function preload2(){
+  if(preloaded2) return; preloaded2 = true;
+  try{
+    var seen2 = {};
+    for(var k in VOICE_MAP2){
+      var id = VOICE_MAP2[k];
+      if(id && !seen2[id]){
+        seen2[id] = true;
+        var a = new Audio();
+        a.preload = 'auto';
+        a.src = 'audio/' + id + '.mp3?v=4';
+      }
+    }
+  }catch(e){}
+}
+
+/* ---------------- Case 2 dialogue (exactly as scripted) ---------------- */
+var INTRO2 = [["JASMINE", "Twenty years is a long time to lose a bag, and even longer to lose a face."], ["DAN", "It turned up in the loft, Jas. Mum found it in a box marked \"Washington — do not throw away.\""], ["JASMINE", "Somebody wrote that in very firm biro. Somebody else ignored it for twenty years."], ["DAVID", "That somebody was probably me. I was looking for my old trumpet case."], ["JASMINE", "Look at the background, both of you. Who is that girl, and why is she waving at us?"]];
+var LOFT2 = [["DAN", "Dust, old suitcases, and one very smug spider. Classic Piakan loft."], ["JASMINE", "The photograph was tucked inside the camera case. The case came home. The camcorder did not."], ["DAVID", "I remember Dad carrying that bag everywhere. He filmed everything, including lunch."], ["JASMINE", "Turn the photograph over. There is a date stamp, and half a sentence in Mum's handwriting."], ["DAN", "Fourteenth of August, 2006. And \"Lily, on the steps —\" and then it tears off."], ["JASMINE", "So the girl has a name, or half of one. Lily. On the steps. In Washington."], ["DAVID", "I do not remember a Lily. I remember a very long queue and a very hot day."], ["JASMINE", "Log it in the notebook."]];
+var KITCHEN2 = [["JASMINE", "Mum kept the travel diary on the kitchen shelf, next to the recipe books."], ["DAN", "It smells of gravy and old plane tickets. I love this house."], ["DAVID", "Page forty-one. \"Hotel Meridian. Room 214. Dad has the bag. Again.\""], ["JASMINE", "And tucked inside the diary, a hotel key tag. Room 214, Hotel Meridian."], ["DAN", "So the bag was last seen at the hotel, not on the street. That narrows it down nicely."], ["DAVID", "Mum wrote, \"Ask the lady at the desk. She remembers everything.\""], ["JASMINE", "The lady at the desk is Eleanor Whitfield. She still works there, apparently."], ["JASMINE", "Log it in the notebook."]];
+var LIBRARY2 = [["DAN", "Why are we in the library? We have the internet at home, Jas."], ["JASMINE", "Because the library has the 2006 Washington guidebook, and the internet has opinions."], ["DAVID", "The tour in the photograph starts at the museum steps. Same railings, same lamp posts."], ["JASMINE", "The guide lists one company for that morning tour: City Tours, guide Sam Carter."], ["DAN", "One guide, one group, one very hot day. And one girl in a red ribbon."], ["DAVID", "If Lily was on the tour, she was with the guide. She was not a stranger at all."], ["JASMINE", "Log it in the notebook."]];
+var TECHDEN2 = [["DAN", "Right, I have enlarged the photograph about a thousand times. My laptop is now very warm."], ["JASMINE", "And very useful, for once. What can you see?"], ["DAN", "The girl's ribbon matches the ribbon on the guide's bag. And look at his name badge."], ["JASMINE", "\"SAM — City Tours.\" Sam Carter. The man in the middle of our family photograph."], ["DAVID", "And behind him, a black bag, just like Dad's. Two identical bags, one very busy lobby."], ["DAN", "I found Sam's old tour photograph online too. Same bag, same badge, same smile."], ["JASMINE", "So Lily was Sam's daughter, tagging along for the day. She was waving at her dad."], ["JASMINE", "Log it in the notebook."]];
+var HOTEL2 = [["JASMINE", "Mrs Whitfield, thank you for speaking to us. We are looking for a bag lost in 2006."], ["ELEANOR WHITFIELD", "Room 214, the Mrakpor family. I remember the camcorder. Your father filmed my desk plant."], ["DAN", "Did anyone hand in a black bag that afternoon?"], ["ELEANOR WHITFIELD", "No, dear. But Mr Carter signed out a black bag at 3.28 PM. He said it was his tour kit."], ["DAVID", "He took the wrong bag. He must have picked up Dad's by mistake."], ["JASMINE", "And he left a note with you, Mrs Whitfield. \"Wrong bag — will return it.\""], ["JASMINE", "Log it in the notebook."]];
+var HEADLINE_IN2 = [["JASMINE", "The last diary page is a mess. The words are all there, but they have been swapped around."], ["MUM (ON THE PHONE)", "Start where Lily is waving, love — the steps, not the story."], ["DAN", "Tap the words in order, and the sentence will sort itself out. Probably."]];
+var HEADLINE_OK2 = [["JASMINE", "\"Lily waved from the steps while Dad carried the wrong black bag.\" That is the whole case, in one line."], ["DAVID", "Dad carried the wrong bag. Sam carried Dad's bag. Nobody stole anything."]];
+var TIMELINE_IN2 = [["MUM (ON THE PHONE)", "Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice."], ["DAN", "Tap each moment in the order it happened. No rushing, no guessing, no jazz hands."]];
+var TIMELINE_OK2 = [["JASMINE", "Nine twelve, eleven forty-seven, one oh five, three twenty-eight, four oh two, six nineteen."], ["DAN", "Look at that order. The bag was still with Dad at lunch, so it was not lost on the tour."], ["DAN", "Sam took it at twenty-eight minutes past three, before the family left at four oh two."], ["JASMINE", "He took it by mistake, opened it at home, and tried to return it. That is not a theft. That is a mix-up."]];
+var ACCUSE_IN2 = [["JASMINE", "Three suspects, three pieces of evidence. Choose the person, and choose the proof."]];
+var ACCUSE_OK2 = [["JASMINE", "Sam Carter took the wrong black bag at 3.28 PM, and Lily, his daughter, was the face in the photograph."], ["SAM CARTER", "I have kept that tape safe for twenty years. I am so sorry it took this long to bring it home."]];
+
+/* ---------------- Case 2 portraits for the new faces ---------------- */
+PORTRAITS.SAM = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#2456a6"/><circle cx="32" cy="27" r="12" fill="#c68863"/><path d="M19 24 a13 12 0 0 1 26 0 Z" fill="#b03030"/><rect x="17" y="23" width="30" height="4" rx="2" fill="#8c2424"/><path d="M23 34 q9 6 18 0" stroke="#5a3421" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="27" cy="26" r="1.8" fill="#22303a"/><circle cx="37" cy="26" r="1.8" fill="#22303a"/><path d="M14 64 q4-15 18-15 q14 0 18 15 Z" fill="#e9b949"/><rect x="27" y="52" width="10" height="7" rx="1.5" fill="#f3ecd9"/><path d="M29 55.5 h6" stroke="#0C8384" stroke-width="1.6"/></svg>';
+PORTRAITS.ELEANOR = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#7a4a8c"/><circle cx="32" cy="13" r="6" fill="#cfd4d8"/><circle cx="32" cy="28" r="12" fill="#e8b98d"/><path d="M20 27 a12 12 0 0 1 24 0 l0 -3 a12 10 0 0 0 -24 0 Z" fill="#cfd4d8"/><circle cx="26.5" cy="28" r="4.4" fill="none" stroke="#22303a" stroke-width="1.7"/><circle cx="37.5" cy="28" r="4.4" fill="none" stroke="#22303a" stroke-width="1.7"/><path d="M30.9 28 h2.2 M22.1 27 l-3 -1 M41.9 27 l3 -1" stroke="#22303a" stroke-width="1.7"/><path d="M26 36 q6 4 12 0" stroke="#8a5a3b" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 64 q4-15 18-15 q14 0 18 15 Z" fill="#31404d"/><path d="M27 50 l5 6 l5 -6 l-2.5 -3.4 h-5 Z" fill="#f3ecd9"/></svg>';
+PORTRAITS.MARCUSHALE = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#2e7d32"/><circle cx="32" cy="26" r="12" fill="#8a5a3b"/><path d="M20 25 a12 12 0 0 1 24 -1 l0 -4 a12 9 0 0 0 -24 1 Z" fill="#22303a"/><circle cx="27" cy="26" r="1.8" fill="#1d1408"/><circle cx="37" cy="26" r="1.8" fill="#1d1408"/><path d="M26 33 q6 4 12 0" stroke="#4a2c14" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M13 64 q3-14 13-16 l-2 16 Z" fill="#22303a"/><path d="M51 64 q-3-14 -13-16 l2 16 Z" fill="#22303a"/><path d="M24 48 h16 v16 h-16 Z" fill="#31404d"/><rect x="21" y="51" width="22" height="13" rx="2" fill="#22303a"/><circle cx="32" cy="57.5" r="4.6" fill="#9fd8d8" stroke="#f3ecd9" stroke-width="1.6"/></svg>';
+function portraitFor(who){
+  var w = (who || "").toUpperCase();
+  if(w.indexOf("SAM") === 0) return PORTRAITS.SAM;
+  if(w.indexOf("ELEANOR") === 0) return PORTRAITS.ELEANOR;
+  if(w.indexOf("MARCUS HALE") === 0) return PORTRAITS.MARCUSHALE;
+  return PF_portraitFor1(who);
+}
+
+/* ---------------- case switching ---------------- */
+function setCaseChrome(){
+  var small = document.querySelector('#topbar .brand small');
+  if(small) small.textContent = (PF_CASE === 2) ? 'CASE 2 · THE WASHINGTON TAPE' : 'CASE 1 · THE BYLINE BANDIT';
+}
+function caseSelectHTML(){
+  return '<div style="margin-top:18px;border-top:1px dashed rgba(58,74,86,.5);padding-top:14px;">' +
+    '<div class="kicker" style="margin-bottom:8px;">CHOOSE YOUR CASE</div>' +
+    '<button class="btn' + (PF_CASE === 1 ? ' gold' : ' ghost') + '" id="btnCase1">Case 1: The Byline Bandit</button> ' +
+    '<button class="btn' + (PF_CASE === 2 ? ' gold' : ' ghost') + '" id="btnCase2">Case 2: The Washington Tape</button></div>';
+}
+function wireCaseSelect(){
+  var b1 = document.getElementById('btnCase1');
+  var b2 = document.getElementById('btnCase2');
+  if(b1) b1.addEventListener('click', function(){ setCase(1); });
+  if(b2) b2.addEventListener('click', function(){ setCase(2); });
+}
+function setCase(n){
+  if(n === PF_CASE){ renderTitle(); return; }
+  PF_CASE = n;
+  PFVoice.stopLoop();
+  setCaseChrome();
+  document.getElementById('notebookPanel').style.display = "none";
+  document.getElementById('suspectsPanel').style.display = "none";
+  if(n === 2){ preload2(); refreshTopbar2(); renderNotebook2(); renderSuspects2(); renderTitle2(); }
+  else { refreshTopbar(); renderNotebook(); renderSuspects(); renderTitle(); }
+}
+function renderTitle(){
+  if(PF_CASE === 2){ renderTitle2(); return; }
+  PF_renderTitle1();
+  var card = stageEl.querySelector('.titleCard');
+  if(card){
+    var d = document.createElement('div');
+    d.innerHTML = caseSelectHTML();
+    card.appendChild(d.firstChild);
+  }
+  wireCaseSelect();
+}
+function refreshTopbar2(){ document.getElementById('clueCount').textContent = clueCount2() + "/5"; }
+function awardClue2(id, lines){
+  if(!state2.clues[id]){
+    state2.clues[id] = true;
+    PFVoice.playStamp();
+    saveGame2();
+    refreshTopbar2(); renderNotebook2();
+  }
+  say(lines, function(){ renderMap2(); });
+}
+function backBar2(){
+  return '<div style="margin-top:14px;"><button class="btn ghost" onclick="renderMap2()">Back to the map</button></div>';
+}
+function hotspot2(label, puzzleId, doneText){
+  var done = loc2PuzzleDone(puzzleId);
+  return '<button class="hotspot' + (done ? ' done' : '') + '" data-puzzle="' + puzzleId + '">' + (done ? '✓ ' + doneText : label) + '</button>';
+}
+
+/* ---------------- Case 2 title screen ---------------- */
+function renderTitle2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<div class="titleCard">' +
+      '<div class="caseStamp">CASE Nº 2</div>' +
+      '<div class="agencyBadge"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 L56 10 V30 q0 20-24 31 q-24-11-24-31 V10 Z" fill="#0C8384" stroke="#e9b949" stroke-width="3"/><circle cx="29" cy="27" r="10.5" fill="none" stroke="#f6efdd" stroke-width="4.4"/><path d="M37 35 L49 47" stroke="#f6efdd" stroke-width="5" stroke-linecap="round"/><circle cx="29" cy="27" r="3.6" fill="#e9b949"/></svg></div>' +
+      '<div class="kicker">THE MRAKPOR AGENCY PRESENTS</div>' +
+      '<h1>The Piakan Files</h1>' +
+      '<h3>Case 2: The Washington Tape</h3>' +
+      '<p class="story" style="max-width:560px;margin:0 auto;">Twenty years ago, the Mrakpor family took a trip to Washington, DC, and their camcorder bag never made it home. Now a twenty-year-old family photograph has surfaced, and in the background there is a face nobody in the family can identify. Jasmine Piakan, writer and investigator, reopens it.</p>' +
+      '<div class="castRow">' +
+        '<div class="castCard"><div class="face">' + portraitFor("JASMINE") + '</div><div class="nm">JASMINE</div><div class="role">Lead investigator.</div></div>' +
+        '<div class="castCard"><div class="face">' + portraitFor("DAVID") + '</div><div class="nm">DAVID</div><div class="role">The ear. Hears what everyone else misses.</div></div>' +
+        '<div class="castCard"><div class="face">' + portraitFor("DAN") + '</div><div class="nm">DAN</div><div class="role">The youngest. Notices everything.</div></div>' +
+        '<div class="castCard"><div class="face">' + portraitFor("MUM") + '</div><div class="nm">MUM</div><div class="role">On the phone. Knows things. Call her.</div></div>' +
+      '</div>' +
+      resumeButtons2() +
+      '<button class="btn gold" id="btnStart2">Open the case</button>' +
+      caseSelectHTML() +
+    '</div>';
+  document.getElementById('btnStart2').addEventListener('click', function(){
+    say(INTRO2, function(){ state2.introDone = true; saveGame2(); renderMap2(); });
+  });
+  var bc = document.getElementById('btnContinue2');
+  if(bc){ bc.addEventListener('click', function(){ renderMap2(); }); }
+  var bf = document.getElementById('btnFresh2');
+  if(bf){ bf.addEventListener('click', function(){ resetGame2(); }); }
+  wireCaseSelect();
+}
+
+/* ---------------- Case 2 map ---------------- */
+var LOCATIONS2 = [
+  { id:"loft",    icon:"📦", name:"The Loft",        desc:"Boxes, suitcases, and one box marked 'Washington — do not throw away.'", puzzles:["c2photo"] },
+  { id:"kitchen", icon:"📔", name:"The Kitchen",     desc:"The family kitchen table. Mum's travel diary lives on the shelf, next to the recipe books.", puzzles:["c2keytag","c2headline"] },
+  { id:"library", icon:"📚", name:"The Library",     desc:"The local library — keeper of the 2006 Washington guidebook and its tour routes.", puzzles:["c2route"] },
+  { id:"techden", icon:"💻", name:"Dan's Tech Den",  desc:"Dan's bedroom. A laptop, a photo enlarger, and a processor about to get very warm.", puzzles:["c2badge","c2timeline"] },
+  { id:"hotel",   icon:"🏨", name:"The Hotel Lobby", desc:"The Hotel Meridian, Washington, by video call. Eleanor Whitfield still works the desk.", puzzles:["c2signout"] }
+];
+var PUZZLE_CLUE2 = { c2photo:"photo", c2keytag:"keytag", c2route:"route", c2badge:"badge", c2signout:"signout" };
+var THUMBS2 = {
+  loft:'<svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="90" fill="#3a2e22"/><path d="M0 34 L200 4 L400 34 L400 44 L200 16 L0 44 Z" fill="#241a10"/><rect y="66" width="400" height="24" fill="#5a4230"/><rect x="36" y="42" width="58" height="26" fill="#6e5208"/><rect x="36" y="42" width="58" height="8" fill="#8a6d1f"/><rect x="110" y="48" width="52" height="20" fill="#31404d"/><rect x="300" y="40" width="64" height="28" fill="#7c2230"/><path d="M332 40 v-8" stroke="#f3ecd9" stroke-width="2"/><circle cx="332" cy="28" r="4" fill="#ffe9a8"/></svg>',
+  kitchen:'<svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="90" fill="#f7efdb"/><rect x="20" y="12" width="150" height="7" fill="#5a4230"/><rect x="30" y="20" width="12" height="20" fill="#b03030"/><rect x="48" y="20" width="12" height="20" fill="#0C8384"/><rect x="66" y="20" width="12" height="20" fill="#e9b949"/><rect x="84" y="20" width="12" height="20" fill="#7a4a8c"/><rect y="62" width="400" height="28" fill="#8a6d1f"/><rect x="150" y="44" width="100" height="20" rx="2" fill="#fffdf4"/><path d="M158 52 h84 M158 58 h60" stroke="#8fa3ad" stroke-width="2.4"/><rect x="286" y="48" width="18" height="14" rx="3" fill="#b03030"/><circle cx="352" cy="30" r="13" fill="#fffdf4" stroke="#22303a" stroke-width="2.4"/><path d="M352 30 v-8 M352 30 l6 3" stroke="#22303a" stroke-width="2"/></svg>',
+  library:'<svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="90" fill="#26343f"/><rect x="18" y="10" width="170" height="8" fill="#5a4230"/><rect x="18" y="48" width="170" height="8" fill="#5a4230"/><rect x="26" y="20" width="13" height="26" fill="#b03030"/><rect x="43" y="20" width="13" height="26" fill="#e9b949"/><rect x="60" y="20" width="13" height="26" fill="#0C8384"/><rect x="77" y="20" width="13" height="26" fill="#7a4a8c"/><rect x="94" y="20" width="13" height="26" fill="#2456a6"/><rect x="26" y="58" width="13" height="26" fill="#2e7d32"/><rect x="43" y="58" width="13" height="26" fill="#f2a7c3"/><rect x="60" y="58" width="13" height="26" fill="#b5651d"/><rect x="212" y="10" width="170" height="8" fill="#5a4230"/><rect x="220" y="20" width="13" height="26" fill="#0C8384"/><rect x="237" y="20" width="13" height="26" fill="#b03030"/><rect x="254" y="20" width="13" height="26" fill="#e9b949"/><circle cx="330" cy="52" r="20" fill="#2456a6"/><circle cx="330" cy="52" r="20" fill="none" stroke="#e9b949" stroke-width="2.4"/><path d="M314 44 q16-8 32 0 M312 56 q18 8 36 0" stroke="#9fd8d8" stroke-width="2" fill="none"/></svg>',
+  techden:'<svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="90" fill="#1d2733"/><rect x="30" y="14" width="52" height="36" fill="#31404d"/><rect x="36" y="20" width="40" height="24" fill="#f2a7c3"/><rect x="300" y="12" width="60" height="40" fill="#22303a"/><rect x="307" y="19" width="46" height="26" fill="#efe6cf"/><circle cx="330" cy="32" r="8" fill="#0C8384"/><rect y="66" width="400" height="24" fill="#33261a"/><rect x="140" y="38" width="120" height="26" rx="3" fill="#22303a"/><rect x="148" y="44" width="104" height="15" fill="#bfe6e6"/><path d="M156 55 h40 M202 55 h42" stroke="#527a7a" stroke-width="2.4"/><rect x="182" y="64" width="36" height="4" fill="#3a3a3a"/></svg>',
+  hotel:'<svg viewBox="0 0 400 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="90" fill="#31404d"/><rect x="110" y="8" width="180" height="22" rx="4" fill="#10151c" stroke="#e9b949" stroke-width="2"/><text x="200" y="24" font-family="Georgia,serif" font-size="12" letter-spacing="2" fill="#9fd8d8" text-anchor="middle">HOTEL MERIDIAN</text><rect y="64" width="400" height="26" fill="#4c3a28"/><rect x="130" y="44" width="140" height="20" fill="#6b4f2a"/><rect x="186" y="36" width="28" height="9" rx="4" fill="#e9b949"/><circle cx="200" cy="37" r="2.4" fill="#8a6d1f"/><rect x="36" y="22" width="52" height="34" fill="#22303a"/><path d="M44 30 h36 M44 38 h36 M44 46 h36" stroke="#e9b949" stroke-width="2.4"/><path d="M330 64 q-2-14 7-21 M337 64 q1-16 11-23" stroke="#2e7d32" stroke-width="3" fill="none"/><rect x="322" y="62" width="30" height="12" rx="2" fill="#b5651d"/></svg>'
+};
+function loc2PuzzleDone(p){
+  if(p === "c2headline") return state2.headlineDone;
+  if(p === "c2timeline") return state2.timelineDone;
+  return !!state2.clues[PUZZLE_CLUE2[p]];
+}
+function locStateText2(loc){
+  var done = 0;
+  loc.puzzles.forEach(function(p){ if(loc2PuzzleDone(p)) done++; });
+  if(done === loc.puzzles.length) return "✓ ALL CLUES FOUND HERE";
+  if(state2.visited[loc.id]) return done + " OF " + loc.puzzles.length + " CLUES FOUND";
+  return "NOT VISITED YET";
+}
+function renderMap2(){
+  PFVoice.stopLoop();
+  stageIn();
+  var html = '<h2 class="sceneTitle">The Investigation Map</h2>' +
+    '<div class="sceneSub">CLUES FOUND: ' + clueCount2() + ' OF 5 · VISIT EVERY LOCATION</div>' +
+    '<p class="story">A photograph, a diary, and a hotel that keeps its books. Work them in any order — the notebook keeps what you prove.</p>' +
+    '<div class="mapGrid">';
+  LOCATIONS2.forEach(function(loc){
+    html += '<button class="locCard" data-loc="' + loc.id + '"><div class="locThumb">' + (THUMBS2[loc.id] || '') + '</div><div class="locIcon">' + loc.icon + '</div>' +
+            '<div class="locName">' + loc.name + '</div><div class="locDesc">' + loc.desc + '</div>' +
+            '<div class="locState">' + locStateText2(loc) + '</div></button>';
+  });
+  html += '</div>';
+  if(case2Ready() && !state2.caseClosed){
+    html += '<div style="text-align:center;margin-top:16px;"><p class="story"><strong>All five clues are in the notebook, the sentence is rebuilt and the day is in order.</strong> Time to name who took the Washington tape — and prove it.</p>' +
+            '<button class="btn gold" id="btnAccuse2">Make the accusation</button></div>';
+  }
+  stageEl.innerHTML = html;
+  stageEl.querySelectorAll('[data-loc]').forEach(function(b){
+    b.addEventListener('click', function(){ openLocation2(b.getAttribute('data-loc')); });
+  });
+  var acc = document.getElementById('btnAccuse2');
+  if(acc){ acc.addEventListener('click', function(){ say(ACCUSE_IN2, function(){ openSuspects2(); }); }); }
+}
+function openLocation2(id){
+  state2.visited[id] = true;
+  saveGame2();
+  if(id === "loft") renderLoft2();
+  else if(id === "kitchen") renderKitchen2();
+  else if(id === "library") renderLibrary2();
+  else if(id === "techden") renderTechDen2();
+  else if(id === "hotel") renderHotel2();
+}
+
+/* ================= CASE 2 · THE LOFT ================= */
+function loftBannerSVG(){
+  return '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);" aria-hidden="true"><defs><linearGradient id="loftWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3826"/><stop offset="1" stop-color="#33261a"/></linearGradient></defs>' +
+  '<rect width="800" height="150" fill="url(#loftWall)"/>' +
+  '<path d="M0 52 L400 6 L800 52 L800 66 L400 22 L0 66 Z" fill="#241a10"/><path d="M120 40 v110 M680 40 v110" stroke="#241a10" stroke-width="7"/><path d="M400 22 v18" stroke="#241a10" stroke-width="5"/>' +
+  '<rect x="610" y="30" width="90" height="62" fill="#31404d"/><rect x="618" y="38" width="74" height="46" fill="#a8c8dc"/><path d="M618 84 L692 38 M646 84 L692 52" stroke="#e8f2f8" stroke-width="3" opacity=".5"/><circle cx="655" cy="56" r="13" fill="#f3ecd9" opacity=".9"/>' +
+  '<path d="M400 40 v16" stroke="#8a8f94" stroke-width="2.4"/><circle cx="400" cy="66" r="9" fill="#ffe9a8"/><ellipse cx="400" cy="66" rx="26" ry="12" fill="#e9b949" opacity=".18"/>' +
+  '<rect y="118" width="800" height="32" fill="#5a4230"/><path d="M0 128 h800 M0 139 h800" stroke="#4a3524" stroke-width="2"/>' +
+  '<rect x="90" y="76" width="120" height="44" fill="#6e5208"/><rect x="90" y="76" width="120" height="12" fill="#8a6d1f"/><path d="M138 76 v12 M162 76 v12" stroke="#4a3808" stroke-width="3"/><rect x="88" y="56" width="86" height="22" fill="#7c5a10" transform="rotate(-3 131 67)"/><rect x="88" y="56" width="86" height="8" fill="#96702a" transform="rotate(-3 131 67)"/>' +
+  '<rect x="250" y="88" width="104" height="32" rx="7" fill="#31404d"/><path d="M250 100 h104" stroke="#22303a" stroke-width="3"/><rect x="288" y="80" width="28" height="10" rx="4" fill="none" stroke="#8a8f94" stroke-width="3"/><rect x="266" y="94" width="10" height="7" fill="#e9b949"/><rect x="328" y="94" width="10" height="7" fill="#e9b949"/>' +
+  '<rect x="392" y="92" width="72" height="28" rx="5" fill="#22303a"/><rect x="400" y="99" width="56" height="6" fill="#9fd8d8"/><rect x="400" y="108" width="40" height="6" fill="#527a7a"/><path d="M464 96 q14 10 4 22" stroke="#22303a" stroke-width="3" fill="none"/>' +
+  '<rect x="520" y="70" width="96" height="50" fill="#7c2230"/><rect x="520" y="70" width="96" height="11" fill="#93313f"/><path d="M556 70 v50 M580 70 v50" stroke="#5e1822" stroke-width="3"/><rect x="500" y="112" width="26" height="9" fill="#efe6cf" transform="rotate(-6 513 116)"/><path d="M505 116 h16" stroke="#b03030" stroke-width="2"/>' +
+  '<path d="M716 30 v34" stroke="#cfd4d8" stroke-width="1.4"/><circle cx="716" cy="72" r="7" fill="#22303a"/><path d="M710 68 l-7-5 M722 68 l7-5 M710 76 l-7 5 M722 76 l7 5" stroke="#22303a" stroke-width="1.8"/>' +
+  '<rect x="36" y="94" width="40" height="26" fill="#2456a6"/><rect x="42" y="100" width="28" height="4" fill="#f3ecd9"/><rect x="42" y="107" width="20" height="4" fill="#f3ecd9" opacity=".7"/></svg>';
+}
+function renderLoft2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<h2 class="sceneTitle">The Loft</h2><div class="sceneSub">THE FAMILY HOME · TWENTY YEARS OF BOXES</div>' +
+    loftBannerSVG() +
+    '<p class="story">Twenty years of family history, stacked in boxes. The Washington box is up here somewhere — marked, in very firm biro, "do not throw away."</p>' +
+    '<div class="hotRow">' + hotspot2("📦 Open the Washington box","c2photo","Photograph found") + '</div>' +
+    '<div id="puzzleZone"></div>' + backBar2();
+  stageEl.querySelector('[data-puzzle="c2photo"]').addEventListener('click', function(){
+    if(state2.clues.photo) return;
+    awardClue2("photo", LOFT2);
+  });
+}
+
+/* ================= CASE 2 · THE KITCHEN ================= */
+function kitchenBannerSVG(){
+  return '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.4);" aria-hidden="true"><defs><linearGradient id="kitWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7efdb"/><stop offset="1" stop-color="#eadfc2"/></linearGradient><pattern id="kitDots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.3" fill="#22303a" opacity=".07"/></pattern></defs>' +
+  '<rect width="800" height="150" fill="url(#kitWall)"/><rect width="800" height="112" fill="url(#kitDots)"/>' +
+  '<rect x="52" y="26" width="300" height="8" fill="#5a4230"/>' +
+  '<rect x="66" y="36" width="20" height="34" fill="#b03030"/><rect x="92" y="36" width="20" height="34" fill="#0C8384"/><rect x="118" y="36" width="20" height="34" fill="#e9b949"/><rect x="144" y="36" width="20" height="34" fill="#7a4a8c"/><rect x="170" y="36" width="20" height="34" fill="#2456a6"/><rect x="196" y="36" width="20" height="34" fill="#2e7d32"/>' +
+  '<rect x="228" y="42" width="34" height="28" rx="3" fill="#efe6cf"/><path d="M234 52 h22 M234 59 h22 M234 66 h14" stroke="#8fa3ad" stroke-width="2.2"/><rect x="276" y="46" width="26" height="24" rx="3" fill="#b5651d"/><path d="M282 46 q7-8 14 0" stroke="#8a4c14" stroke-width="2.6" fill="none"/>' +
+  '<rect x="470" y="18" width="120" height="76" fill="#31404d"/><rect x="478" y="26" width="104" height="60" fill="#a8c8dc"/><path d="M478 86 L582 26 M516 86 L582 40" stroke="#e8f2f8" stroke-width="3" opacity=".5"/><rect x="478" y="42" width="104" height="7" fill="#5c6a72"/><rect x="478" y="60" width="104" height="7" fill="#5c6a72"/>' +
+  '<circle cx="664" cy="44" r="21" fill="#fffdf4" stroke="#22303a" stroke-width="2.8"/><path d="M664 44 v-12 M664 44 l9 5" stroke="#22303a" stroke-width="2.4"/><circle cx="664" cy="44" r="2" fill="#b03030"/>' +
+  '<rect y="112" width="800" height="38" fill="#8a6d1f"/><path d="M0 122 h800 M0 134 h800" stroke="#755c18" stroke-width="2"/>' +
+  '<rect x="270" y="82" width="250" height="12" rx="3" fill="#5a4230"/><rect x="292" y="94" width="10" height="20" fill="#4a3524"/><rect x="488" y="94" width="10" height="20" fill="#4a3524"/>' +
+  '<rect x="330" y="58" width="86" height="26" rx="2" fill="#fffdf4" transform="rotate(-1.5 373 71)"/><path d="M338 67 h70 M338 74 h70 M338 81 h44" stroke="#8fa3ad" stroke-width="2.2"/><circle cx="338" cy="63" r="2.6" fill="#b03030"/>' +
+  '<rect x="436" y="62" width="34" height="22" fill="#efe6cf" transform="rotate(4 453 73)"/><circle cx="453" cy="70" r="5" fill="none" stroke="#8a6d1f" stroke-width="2.2"/><rect x="449" y="77" width="8" height="5" fill="#8a6d1f"/>' +
+  '<rect x="540" y="88" width="26" height="20" rx="3" fill="#b03030"/><path d="M566 93 q10 5 0 12" stroke="#b03030" stroke-width="3" fill="none"/><path d="M550 82 q3-6 0-10 M558 82 q3-6 0-10" stroke="#f3ecd9" stroke-width="2" fill="none" opacity=".7"/>' +
+  '<rect x="180" y="86" width="24" height="24" rx="3" fill="#0C8384"/><path d="M204 92 q9 6 0 13" stroke="#0C8384" stroke-width="3" fill="none"/>' +
+  '<path d="M96 112 q-2-14 7-21 M103 112 q1-16 11-23" stroke="#2e7d32" stroke-width="3.2" fill="none"/><rect x="88" y="110" width="30" height="13" rx="2" fill="#7a4a8c"/></svg>';
+}
+function renderKitchen2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<h2 class="sceneTitle">The Kitchen</h2><div class="sceneSub">THE FAMILY KITCHEN TABLE · DIARY ON THE SHELF</div>' +
+    kitchenBannerSVG() +
+    '<p class="story">The kitchen table has heard every family story twice. Mum\'s travel diary is on the shelf where she left it — next to the recipe books, where all important documents live.</p>' +
+    '<div class="hotRow">' + hotspot2("📔 Read the travel diary","c2keytag","Key tag found") + hotspot2("✍️ The last diary page","c2headline","Sentence rebuilt") + '</div>' +
+    '<div id="puzzleZone"></div>' + backBar2();
+  stageEl.querySelector('[data-puzzle="c2keytag"]').addEventListener('click', function(){
+    if(state2.clues.keytag) return;
+    awardClue2("keytag", KITCHEN2);
+  });
+  stageEl.querySelector('[data-puzzle="c2headline"]').addEventListener('click', startHeadline2);
+}
+
+/* ================= CASE 2 · THE LIBRARY ================= */
+function libraryBannerSVG(){
+  var cols = ["#b03030","#0C8384","#e9b949","#7a4a8c","#2456a6","#2e7d32","#f2a7c3","#b5651d"];
+  var shelf1 = '', shelf2 = '', i, x;
+  for(i=0;i<14;i++){ x = 60 + i*24; shelf1 += '<rect x="' + x + '" y="36" width="17" height="42" fill="' + cols[i % 8] + '"/>'; }
+  for(i=0;i<14;i++){ x = 60 + i*24; shelf2 += '<rect x="' + x + '" y="94" width="17" height="40" fill="' + cols[(i+3) % 8] + '"/>'; }
+  return '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);" aria-hidden="true"><defs><linearGradient id="libWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e404e"/><stop offset="1" stop-color="#22303a"/></linearGradient></defs>' +
+  '<rect width="800" height="150" fill="url(#libWall)"/>' +
+  '<rect x="44" y="28" width="360" height="8" fill="#5a4230"/><rect x="44" y="86" width="360" height="8" fill="#5a4230"/>' + shelf1 + shelf2 +
+  '<path d="M428 20 L470 134 M452 20 L494 134" stroke="#8a6d1f" stroke-width="6"/><path d="M436 52 h28 M444 84 h28" stroke="#8a6d1f" stroke-width="5"/>' +
+  '<circle cx="600" cy="66" r="34" fill="#2456a6"/><circle cx="600" cy="66" r="34" fill="none" stroke="#e9b949" stroke-width="3"/><ellipse cx="600" cy="66" rx="14" ry="34" fill="none" stroke="#9fd8d8" stroke-width="2"/><path d="M566 66 h68 M572 44 q28-10 56 0 M572 88 q28 10 56 0" stroke="#9fd8d8" stroke-width="2" fill="none"/><rect x="592" y="98" width="16" height="10" fill="#6e5208"/><path d="M570 116 h60" stroke="#6e5208" stroke-width="5"/>' +
+  '<rect x="668" y="96" width="86" height="9" rx="3" fill="#3d2c1c"/><rect x="682" y="66" width="58" height="30" fill="#efe6cf" transform="rotate(-2 711 81)"/><path d="M689 75 h44 M689 82 h44 M689 89 h28" stroke="#8fa3ad" stroke-width="2.2"/><circle cx="711" cy="60" r="7" fill="#ffe9a8"/><path d="M704 66 L692 84 M718 66 L730 84" stroke="#e9b949" stroke-width="2.6"/>' +
+  '<rect y="140" width="800" height="10" fill="#4c3a28"/></svg>';
+}
+function renderLibrary2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<h2 class="sceneTitle">The Library</h2><div class="sceneSub">THE LOCAL LIBRARY · THE 2006 GUIDEBOOK</div>' +
+    libraryBannerSVG() +
+    '<p class="story">The library keeps what the internet forgets: a 2006 Washington guidebook, with the morning tour routes printed in the back.</p>' +
+    '<div class="hotRow">' + hotspot2("📚 Find the 2006 guidebook","c2route","Route matched") + '</div>' +
+    '<div id="puzzleZone"></div>' + backBar2();
+  stageEl.querySelector('[data-puzzle="c2route"]').addEventListener('click', function(){
+    if(state2.clues.route) return;
+    awardClue2("route", LIBRARY2);
+  });
+}
+
+/* ================= CASE 2 · DAN'S TECH DEN ================= */
+function techDenBannerSVG(){
+  return '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);" aria-hidden="true"><defs><linearGradient id="denWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27333f"/><stop offset="1" stop-color="#1d2733"/></linearGradient><pattern id="denDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3.4" cy="3.4" r="1.4" fill="#f6efdd" opacity=".06"/></pattern></defs>' +
+  '<rect width="800" height="150" fill="url(#denWall)"/><rect width="800" height="112" fill="url(#denDots)"/>' +
+  '<rect x="48" y="16" width="86" height="58" fill="#31404d"/><rect x="54" y="22" width="74" height="46" fill="#f2a7c3"/><path d="M60 62 q10-16 20-4 q8-12 20 2" stroke="#22303a" stroke-width="2.6" fill="none"/><circle cx="64" cy="30" r="3.4" fill="#e9b949"/>' +
+  '<rect x="160" y="20" width="64" height="44" fill="#22303a"/><rect x="166" y="26" width="52" height="32" fill="#0C8384"/><circle cx="192" cy="42" r="10" fill="#f6efdd"/><path d="M178 56 q14-8 28 0" stroke="#e9b949" stroke-width="2.6" fill="none"/>' +
+  '<rect x="560" y="14" width="150" height="88" fill="#31404d"/><rect x="568" y="22" width="134" height="72" fill="#efe6cf"/><circle cx="618" cy="52" r="17" fill="#0C8384"/><circle cx="656" cy="46" r="10" fill="#b03030"/><path d="M576 84 q30-16 60-4 q24 9 58-2" stroke="#22303a" stroke-width="2.4" fill="none"/><rect x="576" y="30" width="30" height="5" fill="#527a7a"/><rect x="576" y="38" width="22" height="5" fill="#527a7a"/>' +
+  '<rect y="112" width="800" height="38" fill="#33261a"/><path d="M0 122 h800 M0 134 h800" stroke="#241a10" stroke-width="2"/>' +
+  '<rect x="300" y="52" width="200" height="12" rx="3" fill="#241a10"/><rect x="322" y="64" width="10" height="24" fill="#1a120a"/><rect x="468" y="64" width="10" height="24" fill="#1a120a"/>' +
+  '<rect x="336" y="14" width="128" height="40" rx="4" fill="#22303a"/><rect x="343" y="20" width="114" height="28" fill="#bfe6e6"/><path d="M350 40 q14-12 26-3 q10-9 22 0 q12 8 24-1" stroke="#0C8384" stroke-width="2.4" fill="none"/><circle cx="356" cy="27" r="3" fill="#b03030"/><rect x="382" y="54" width="36" height="6" fill="#3a3a3a"/>' +
+  '<rect x="520" y="78" width="34" height="30" fill="#22303a"/><path d="M528 78 v-10 h18 v10" stroke="#22303a" stroke-width="3.4" fill="none"/><circle cx="537" cy="90" r="6" fill="#e9b949"/>' +
+  '<path d="M252 96 a20 20 0 0 1 40 0" fill="none" stroke="#e9b949" stroke-width="5"/><rect x="246" y="94" width="10" height="16" rx="3" fill="#e9b949"/><rect x="288" y="94" width="10" height="16" rx="3" fill="#e9b949"/>' +
+  '<rect x="96" y="92" width="52" height="18" fill="#efe6cf" transform="rotate(-3 122 101)"/><path d="M103 100 h38 M103 106 h26" stroke="#8fa3ad" stroke-width="2.2"/></svg>';
+}
+function renderTechDen2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<h2 class="sceneTitle">Dan\'s Tech Den</h2><div class="sceneSub">DAN\'S BEDROOM · LAPTOP AND PHOTO ENLARGER</div>' +
+    techDenBannerSVG() +
+    '<p class="story">Dan\'s desk: one laptop, one photo enlarger, and a twenty-year-old photograph that has been waiting to be looked at properly.</p>' +
+    '<div class="hotRow">' + hotspot2("🔍 Enlarge the photograph","c2badge","Badge enlarged") + hotspot2("🕰️ Rebuild the day\'s timeline","c2timeline","Day in order") + '</div>' +
+    '<div id="puzzleZone"></div>' + backBar2();
+  stageEl.querySelector('[data-puzzle="c2badge"]').addEventListener('click', function(){
+    if(state2.clues.badge) return;
+    awardClue2("badge", TECHDEN2);
+  });
+  stageEl.querySelector('[data-puzzle="c2timeline"]').addEventListener('click', startTimeline2);
+}
+
+/* ================= CASE 2 · THE HOTEL LOBBY ================= */
+function hotelBannerSVG(){
+  return '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);" aria-hidden="true"><defs><linearGradient id="hotWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#31404d"/><stop offset="1" stop-color="#26313b"/></linearGradient><pattern id="hotDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3.4" cy="3.4" r="1.4" fill="#f6efdd" opacity=".07"/></pattern></defs>' +
+  '<rect width="800" height="150" fill="url(#hotWall)"/><rect width="800" height="112" fill="url(#hotDots)"/>' +
+  '<rect x="270" y="10" width="260" height="32" rx="6" fill="#10151c" stroke="#e9b949" stroke-width="2"/><text x="400" y="32" font-family="Georgia,serif" font-size="16" letter-spacing="3" fill="#9fd8d8" text-anchor="middle">HOTEL MERIDIAN</text>' +
+  '<rect x="52" y="26" width="120" height="80" fill="#22303a"/><path d="M64 40 h96 M64 56 h96 M64 72 h96 M64 88 h96" stroke="#e9b949" stroke-width="2.6"/><path d="M84 32 v64 M112 32 v64 M140 32 v64" stroke="#3a4a56" stroke-width="2.2"/><circle cx="84" cy="48" r="3" fill="#f3ecd9"/><circle cx="140" cy="64" r="3" fill="#f3ecd9"/><rect x="106" y="80" width="12" height="8" fill="#b03030"/>' +
+  '<rect x="620" y="30" width="110" height="72" fill="#efe6cf"/><path d="M632 44 h86 M632 58 h86 M632 72 h86 M632 86 h56" stroke="#8fa3ad" stroke-width="2.6"/><path d="M700 38 l14 14 M714 38 l-14 14" stroke="#b03030" stroke-width="2.4"/><rect x="626" y="24" width="98" height="9" fill="#b03030" transform="rotate(-1.5 675 28)"/>' +
+  '<rect y="112" width="800" height="38" fill="#4c3a28"/><path d="M0 122 h800 M0 134 h800" stroke="#3a2b1c" stroke-width="2"/>' +
+  '<rect x="240" y="86" width="320" height="10" rx="3" fill="#33261a"/><rect x="262" y="96" width="10" height="22" fill="#241a10"/><rect x="528" y="96" width="10" height="22" fill="#241a10"/>' +
+  '<rect x="252" y="66" width="296" height="20" fill="#6b4f2a"/><rect x="252" y="66" width="296" height="6" fill="#8a6a38"/>' +
+  '<path d="M376 66 v-8" stroke="#8a6d1f" stroke-width="3"/><path d="M360 58 a16 10 0 0 1 32 0 Z" fill="#e9b949"/><circle cx="376" cy="52" r="3" fill="#8a6d1f"/>' +
+  '<rect x="452" y="52" width="64" height="16" fill="#fffdf4" transform="rotate(-2 484 60)"/><path d="M459 58 h50 M459 64 h36" stroke="#8fa3ad" stroke-width="2.2"/><circle cx="459" cy="55" r="2.4" fill="#0C8384"/>' +
+  '<path d="M96 112 q-2-16 8-25 M104 112 q0-19 13-27 M112 112 q2-15 13-21" stroke="#2e7d32" stroke-width="3.4" fill="none"/><rect x="88" y="110" width="36" height="14" rx="2" fill="#b5651d"/>' +
+  '<path d="M690 112 q-2-13 7-20 M697 112 q1-15 10-21" stroke="#2e7d32" stroke-width="3" fill="none"/><rect x="682" y="110" width="27" height="12" rx="2" fill="#7a4a8c"/>' +
+  '<rect x="586" y="86" width="30" height="24" rx="3" fill="#22303a"/><rect x="592" y="92" width="18" height="5" fill="#9fd8d8"/><circle cx="610" cy="104" r="2" fill="#e9b949"/></svg>';
+}
+function renderHotel2(){
+  PFVoice.stopLoop();
+  stageIn();
+  stageEl.innerHTML =
+    '<h2 class="sceneTitle">The Hotel Lobby</h2><div class="sceneSub">THE HOTEL MERIDIAN, WASHINGTON · BY VIDEO CALL</div>' +
+    hotelBannerSVG() +
+    '<p class="story">The Hotel Meridian, twenty years on — by video call. The desk plant is new. The lady behind the desk is not.</p>' +
+    '<div class="hotRow">' + hotspot2("📞 Call the Hotel Meridian","c2signout","Signing-out book checked") + '</div>' +
+    '<div id="puzzleZone"></div>' + backBar2();
+  stageEl.querySelector('[data-puzzle="c2signout"]').addEventListener('click', function(){
+    if(state2.clues.signout) return;
+    awardClue2("signout", HOTEL2);
+  });
+}
+
+/* ---- Case 2 puzzle: the diary sentence ---- */
+var headlinePlaced2 = [];
+function startHeadline2(){
+  if(state2.headlineDone) return;
+  headlinePlaced2 = [];
+  say(HEADLINE_IN2, function(){
+    var chips = PFLogic2.HEADLINE2.map(function(w, i){ return { w:w, id:i }; });
+    for(var i = chips.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = chips[i]; chips[i] = chips[j]; chips[j] = t; }
+    var html = '<div class="puzzle"><h3>The Diary Sentence</h3>' +
+      '<div class="puzzleSub">The last diary page, exactly as it stands — every word swapped around. Tap the words in order to rebuild the sentence the page is trying to say. Tap a placed word to take it back.</div>' +
+      '<div class="subeditText">The steps were crowded, and Dad was late, but Lily sang on the wrong black bag while the camera waved from the steps and the tour guide laughed.</div>' +
+      '<div class="sentenceLine" id="sentenceLine2" style="margin-top:10px;"><span style="opacity:.5;">…the sentence goes here…</span></div>' +
+      '<div class="wordBank" id="wordBank2">';
+    chips.forEach(function(c){
+      html += '<button class="wordChip" data-chip2="' + c.id + '" data-word2="' + c.w + '">' + c.w + '</button>';
+    });
+    html += '</div><div class="puzzleBar"><span class="prog" id="headProg2">0 OF 12 WORDS PLACED</span>' +
+            '<span><button class="btn" id="btnCheckHeadline2">Check it</button>' +
+            mumButton("Start where Lily is waving, love — the steps, not the story.") + '</span></div></div>';
+    document.getElementById('puzzleZone').innerHTML = html;
+    function refreshSentence2(){
+      var line = document.getElementById('sentenceLine2');
+      if(headlinePlaced2.length === 0){ line.innerHTML = '<span style="opacity:.5;">…the sentence goes here…</span>'; }
+      else {
+        line.innerHTML = headlinePlaced2.map(function(p, idx){ return '<span class="placed" data-placed2="' + idx + '">' + p.w + '</span>'; }).join(' ');
+        line.querySelectorAll('[data-placed2]').forEach(function(sp){
+          sp.addEventListener('click', function(){
+            var idx = +sp.getAttribute('data-placed2');
+            var removed = headlinePlaced2.splice(idx, 1)[0];
+            var chip = stageEl.querySelector('[data-chip2="' + removed.id + '"]');
+            if(chip) chip.classList.remove('used');
+            refreshSentence2();
+          });
+        });
+      }
+      document.getElementById('headProg2').textContent = headlinePlaced2.length + " OF 12 WORDS PLACED";
+    }
+    stageEl.querySelectorAll('[data-chip2]').forEach(function(chip){
+      chip.addEventListener('click', function(){
+        if(headlinePlaced2.length >= 12) return;
+        headlinePlaced2.push({ w: chip.getAttribute('data-word2'), id: +chip.getAttribute('data-chip2') });
+        chip.classList.add('used');
+        refreshSentence2();
+      });
+    });
+    document.getElementById('btnCheckHeadline2').addEventListener('click', function(){
+      var words = headlinePlaced2.map(function(p){ return p.w; });
+      if(PFLogic2.checkHeadline2(words)){
+        state2.headlineDone = true;
+        saveGame2();
+        say(HEADLINE_OK2, function(){ renderMap2(); });
+      } else {
+        var line = document.getElementById('sentenceLine2');
+        line.classList.remove('shake'); void line.offsetWidth; line.classList.add('shake');
+      }
+    });
+  });
+}
+
+/* ---- Case 2 puzzle: the day's timeline ---- */
+var tlPicked2 = [];
+var TL_EVENTS2 = {
+  leave:   "9.12 AM — The City Tours group leaves the Hotel Meridian.",
+  photo2:  "11.47 AM — The family photograph is taken on the museum steps.",
+  lunch:   "1.05 PM — Lunch in the museum café; Dad still has the camcorder bag.",
+  signout: "3.28 PM — Sam Carter signs out a black bag from the hotel lobby.",
+  airport: "4.02 PM — The Mrakpor family leaves for the airport and realises the bag is missing.",
+  opens:   "6.19 PM — Sam opens the bag at home, finds the Mrakpor tape, and writes his note."
+};
+function startTimeline2(){
+  if(state2.timelineDone) return;
+  tlPicked2 = [];
+  say(TIMELINE_IN2, function(){
+    var order = ["signout","lunch","opens","leave","airport","photo2"];
+    var html = '<div class="puzzle"><h3>The Day, In Order</h3>' +
+      '<div class="puzzleSub">Tap the six events in the order they happened.</div><div class="tlList" id="tlList2">';
+    order.forEach(function(id){
+      html += '<button class="tlCard" data-tl2="' + id + '">' + TL_EVENTS2[id] + '</button>';
+    });
+    html += '</div><div class="puzzleBar"><span class="prog" id="tlProg2">0 OF 6 PLACED</span>' +
+      '<span><button class="btn" id="btnCheckTl2">Check the order</button>' +
+      mumButton("Put them in order, love. Lunch first, then the lobby — the bag cannot vanish twice.") + '</span></div></div>';
+    document.getElementById('puzzleZone').innerHTML = html;
+    function refreshTl2(){
+      stageEl.querySelectorAll('[data-tl2]').forEach(function(card){
+        var id = card.getAttribute('data-tl2');
+        var idx = tlPicked2.indexOf(id);
+        card.classList.toggle('picked', idx >= 0);
+        card.innerHTML = (idx >= 0 ? '<span class="badge">' + (idx + 1) + '</span>' : '') + TL_EVENTS2[id];
+      });
+      document.getElementById('tlProg2').textContent = tlPicked2.length + " OF 6 PLACED";
+    }
+    stageEl.querySelectorAll('[data-tl2]').forEach(function(card){
+      card.addEventListener('click', function(){
+        var id = card.getAttribute('data-tl2');
+        var idx = tlPicked2.indexOf(id);
+        if(idx >= 0){ tlPicked2 = tlPicked2.slice(0, idx); }
+        else if(tlPicked2.length < 6){ tlPicked2.push(id); }
+        refreshTl2();
+      });
+    });
+    document.getElementById('btnCheckTl2').addEventListener('click', function(){
+      if(PFLogic2.checkTimeline2(tlPicked2)){
+        state2.timelineDone = true;
+        saveGame2();
+        say(TIMELINE_OK2, function(){ renderMap2(); });
+      } else {
+        var list = document.getElementById('tlList2');
+        list.classList.remove('shake'); void list.offsetWidth; list.classList.add('shake');
+      }
+    });
+  });
+}
+
+/* ================= Case 2 notebook ================= */
+function renderNotebook2(){
+  var html = "";
+  CLUE_ORDER2.forEach(function(id){
+    if(state2.clues[id]){
+      html += '<div class="clueSlot got"><span class="clueName">' + CLUES2[id].name + '</span>' + CLUES2[id].text + '</div>';
+    } else {
+      html += '<div class="clueSlot unknown"><span class="clueName">CLUE ' + (CLUE_ORDER2.indexOf(id) + 1) + ' · NOT FOUND YET</span>?</div>';
+    }
+  });
+  document.getElementById('notebookList').innerHTML = html;
+}
+
+/* ================= Case 2 suspects & accusation ================= */
+var SUSPECTS2 = [
+  { id:"sam",     name:"Sam Carter — the tour guide",           motive:"City Tours guide on the family's Washington trip in August 2006. His daughter Lily was with the group that day. At 3.28 PM he signed out a black bag from the Hotel Meridian lobby." },
+  { id:"eleanor", name:"Eleanor Whitfield — the receptionist",  motive:"Receptionist at the Hotel Meridian. She worked the desk in 2006 and still works there now. She kept the signing-out book — and a note that was left with her twenty years ago." },
+  { id:"marcus",  name:"Marcus Hale — the photographer",        motive:"A fellow guest on the 2006 trip and an amateur photographer. He bought camera gear that day — and kept the receipt." }
+];
+var EVIDENCE2 = [
+  { id:"evA", label:"A", text:"The Hotel Meridian key tag, Room 214." },
+  { id:"evB", label:"B", text:"The enlarged badge, \"SAM — City Tours\"." },
+  { id:"evC", label:"C", text:"The lobby signing-out book, 3.28 PM, and Sam's note, \"Wrong bag — will return it\"." },
+  { id:"evD", label:"D", text:"Marcus Hale's camera receipt for a red bag." },
+  { id:"evE", label:"E", text:"Eleanor Whitfield's lost-property log, which lists no black bag." },
+  { id:"evF", label:"F", text:"A torn diary page blaming the hotel." }
+];
+var accusePick2 = null, accuseEvidence2 = [];
+function renderSuspects2(){
+  var html = "";
+  var SUSPECT_ART2 = { sam:"SAM CARTER", eleanor:"ELEANOR WHITFIELD", marcus:"MARCUS HALE" };
+  SUSPECTS2.forEach(function(s){
+    html += '<div class="suspectCard' + (accusePick2 === s.id ? ' selected' : '') + '" data-suspect2="' + s.id + '"><div class="sPortrait">' + portraitFor(SUSPECT_ART2[s.id]) + '</div><div class="sBody"><div class="sName">' + s.name + '</div><div class="sMotive">' + s.motive + '</div></div></div>';
+  });
+  document.getElementById('suspectsList').innerHTML = html;
+  var zone = document.getElementById('accuseZone');
+  if(!case2Ready()){
+    zone.innerHTML = '<p style="font-size:14px;opacity:.8;">The agency doesn\'t accuse on motive. Find all 5 clues, rebuild the diary sentence and put the day in order first — <strong>' + case2Progress() + ' of 7</strong> in place so far.</p>';
+    return;
+  }
+  if(state2.caseClosed){
+    zone.innerHTML = '<p style="font-size:14px;"><strong>Case closed.</strong> Sam Carter took the wrong bag, and the evidence held.</p>';
+    return;
+  }
+  var evHtml = '<h4 style="font-family:Georgia,serif;margin:14px 0 4px;">Make the accusation</h4>' +
+    '<p style="font-size:14px;margin:0 0 8px;">Tap a suspect to name them, then choose the <strong>three</strong> pieces of evidence that prove it. (' + accuseEvidence2.length + ' of 3 chosen)</p>';
+  EVIDENCE2.forEach(function(ev){
+    evHtml += '<button class="evPick' + (accuseEvidence2.indexOf(ev.id) >= 0 ? ' selected' : '') + '" data-ev2="' + ev.id + '"><strong>EVIDENCE ' + ev.label + '</strong> — ' + ev.text + '</button>';
+  });
+  evHtml += '<button class="btn gold" id="btnPresent2" ' + ((accusePick2 && accuseEvidence2.length === 3) ? '' : 'disabled') + '>Present the case</button>';
+  zone.innerHTML = evHtml;
+  zone.querySelectorAll('[data-ev2]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.getAttribute('data-ev2');
+      var idx = accuseEvidence2.indexOf(id);
+      if(idx >= 0){ accuseEvidence2.splice(idx, 1); }
+      else if(accuseEvidence2.length < 3){ accuseEvidence2.push(id); }
+      renderSuspects2();
+    });
+  });
+  document.querySelectorAll('[data-suspect2]').forEach(function(card){
+    card.addEventListener('click', function(){
+      accusePick2 = card.getAttribute('data-suspect2');
+      renderSuspects2();
+    });
+  });
+  var present = document.getElementById('btnPresent2');
+  if(present){
+    present.addEventListener('click', function(){
+      var result = PFLogic2.evaluateAccusation2(accusePick2, accuseEvidence2);
+      document.getElementById('suspectsPanel').style.display = "none";
+      if(result.ok){
+        state2.caseClosed = true;
+        saveGame2();
+        say(ACCUSE_OK2, function(){ renderEnding2(); });
+      } else {
+        say([["DAN", result.reason]], function(){ openSuspects2(); });
+      }
+    });
+  }
+}
+function openSuspects2(){
+  renderSuspects2();
+  document.getElementById('suspectsPanel').style.display = "flex";
+}
+
+/* ================= Case 2 ending ================= */
+function renderEnding2(){
+  PFVoice.stopLoop();
+  PFVoice.playWin();
+  stageIn();
+  stageEl.innerHTML =
+    '<div class="titleCard">' +
+      '<div class="kicker">THE PIAKAN FILES</div>' +
+      '<h1 style="font-size:34px;">Case Closed</h1>' +
+      '<div><span class="stamp">THE TAPE CAME HOME ✓</span></div>' +
+      '<p class="story" style="max-width:580px;margin:10px auto;text-align:left;">Jasmine posts the tape back to the family, and Sam sends a new photograph: Lily, now grown up, waving from the same museum steps, holding the old camcorder bag. The face in the photograph was never a stranger. She was a little girl on her dad\'s tour, waving at the camera, on a very hot day in Washington.</p>' +
+      '<p class="story" style="max-width:580px;margin:10px auto;text-align:left;">The Mrakpor family watches the tape together in the kitchen, laughing at Dad filming lunch, and at David looking for his trumpet case. Some mysteries are not about what was taken. They are about what was carried home by mistake, and kept safe until someone came looking.</p>' +
+      '<p class="story" style="max-width:580px;margin:14px auto;text-align:left;border-top:1px dashed #3a4a56;padding-top:12px;"><strong>Next time, on The Piakan Files:</strong> the piano that plays itself — and the note nobody remembers writing.</p>' +
+      '<div class="kicker" style="margin-top:10px;">CASE 3 — COMING SOON</div>' +
+      '<p style="margin-top:18px;"><button class="btn" id="btnAgain2">Play again</button></p>' +
+      '<p style="font-size:12px;opacity:.6;">The Piakan Files · Case 2: The Washington Tape · A Mrakpor Agency production</p>' +
+    '</div>';
+  document.getElementById('btnAgain2').addEventListener('click', function(){ resetGame2(); });
+}
+
+/* ---------------- Case 2 top-bar routing (capture phase) ----------------
+   While Case 2 is active, the shared Map / Notebook / Suspects buttons
+   drive Case 2 instead of Case 1. Case 1's own handlers are untouched. */
+document.addEventListener('click', function(e){
+  if(PF_CASE !== 2) return;
+  var t = e.target;
+  if(!t || !t.closest) return;
+  var btn = t.closest('#btnMap, #btnNotebook, #btnSuspects');
+  if(!btn) return;
+  e.stopPropagation();
+  if(btn.id === 'btnMap'){
+    if(state2.introDone && !state2.caseClosed) renderMap2();
+    else if(state2.caseClosed) renderEnding2();
+    else renderTitle2();
+  } else if(btn.id === 'btnNotebook'){
+    renderNotebook2();
+    document.getElementById('notebookPanel').style.display = "flex";
+  } else if(btn.id === 'btnSuspects'){
+    openSuspects2();
+  }
+}, true);
+
+/* ---------------- Case 2 init: restore save, preload voices ---------------- */
+(function(){
+  var sv = loadSave2();
+  if(sv){
+    if(sv.clues){ for(var k in state2.clues){ if(sv.clues[k]) state2.clues[k] = true; } }
+    if(sv.visited){ state2.visited = sv.visited; }
+    state2.introDone = !!sv.introDone;
+    state2.caseClosed = !!sv.caseClosed;
+    state2.headlineDone = !!sv.headlineDone;
+    state2.timelineDone = !!sv.timelineDone;
+  }
+})();
+preload2();
+if(!state.caseClosed) renderTitle();
+
 </script>
 </body>
 </html>
