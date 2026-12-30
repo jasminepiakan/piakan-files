@@ -334,7 +334,7 @@
    Pure logic lives in PFLogic so it can be tested headlessly.
    ============================================================ */
 var PFLogic = (function(){
-  var HEADLINE = ["WHO","OWNS","THE","SOUND","WHEN","THE","ROOM","GOES","QUIET"];
+  var HEADLINE = ["THE","BAND","PLAYED","SWEETLY","UNTIL","THE","LIGHTS","CAME","UP"];
   var TIMELINE = ["email","copied","photo","live"];
   var SUBEDIT_WRONG = ["breakfast","noisy","banana","everybody","scream"];
   var SUBEDIT_RIGHT = { breakfast:"midnight", noisy:"silent", banana:"note", everybody:"nobody", scream:"breathe" };
@@ -659,7 +659,7 @@ function startHeadline(){
     });
     html += '</div><div class="puzzleBar"><span class="prog" id="headProg">0 OF 9 WORDS PLACED</span>' +
             '<span><button class="btn" id="btnCheckHeadline">Check it</button>' +
-            mumButton("It's your own headline, darling. Start with the question word — you always start with the question. The rest follows like a chorus.") + '</span></div></div>';
+            mumButton("It's your own headline, darling. Start with the band — everything starts with the band. The rest follows like a chorus.") + '</span></div></div>';
     document.getElementById('puzzleZone').innerHTML = html;
     function refreshSentence(){
       var line = document.getElementById('sentenceLine');
@@ -690,7 +690,7 @@ function startHeadline(){
       var words = headlinePlaced.map(function(p){ return p.w; });
       if(PFLogic.checkHeadline(words)){
         awardClue("headline", [
-          ["JASMINE","WHO OWNS THE SOUND WHEN THE ROOM GOES QUIET. Mine. Every word."],
+          ["JASMINE","THE BAND PLAYED SWEETLY UNTIL THE LIGHTS CAME UP. Mine. Every word."],
           ["DAN","And the subheading under 'J. Marlowe's' version is identical to yours. Not similar. Identical."],
           ["DAVID","You don't copy a subheading from memory. You copy it from the file."],
           ["JASMINE","Notebook it. Clue two: whoever filed that post was working from my draft itself."]
