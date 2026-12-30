@@ -556,7 +556,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/' + id + '.mp3?v=4';
+      a.src = 'audio/' + id + '.mp3?v=5';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -572,12 +572,12 @@ var PFVoice = (function(){
           seen[id] = true;
           var a = new Audio();
           a.preload = 'auto';
-          a.src = 'audio/' + id + '.mp3?v=4';
+          a.src = 'audio/' + id + '.mp3?v=5';
         }
       }
-      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=4';
-      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=4';
-      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=4';
+      var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=5';
+      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=5';
+      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=5';
     }catch(e){}
   }
   var loopEl = null;
@@ -589,7 +589,7 @@ var PFVoice = (function(){
         loopEl.preload = 'auto';
         loopEl.loop = true;
         loopEl.volume = 0.35;
-        loopEl.src = 'audio/loop-blueroom.mp3?v=4';
+        loopEl.src = 'audio/loop-blueroom.mp3?v=5';
       }
       if(loopEl.paused){
         var p = loopEl.play();
@@ -604,7 +604,7 @@ var PFVoice = (function(){
     if(!on) return;
     try{
       var a = new Audio();
-      a.src = 'audio/' + name + '.mp3?v=4';
+      a.src = 'audio/' + name + '.mp3?v=5';
       a.volume = 0.8;
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
@@ -617,7 +617,7 @@ var PFVoice = (function(){
     var a = ensure();
     try{
       a.pause();
-      a.src = 'audio/win.mp3?v=4';
+      a.src = 'audio/win.mp3?v=5';
       var p = a.play();
       if(p && p.catch) p.catch(function(){});
     }catch(e){}
@@ -1567,7 +1567,7 @@ function resumeButtons2(){
 var VOICE_MAP2 = {
   "JASMINE\u0001Twenty years is a long time to lose a bag, and even longer to lose a face.": "w001",
   "DAN\u0001It turned up in the loft, Jas. Mum found it in a box marked \"Washington — do not throw away.\"": "w002",
-  "JASMINE\u0001Somebody wrote that in very firm biro. Somebody else ignored it for twenty years.": "w003",
+  "JASMINE\u0001Somebody wrote that in Sharpie. Somebody else ignored it for twenty years.": "w003",
   "DAVID\u0001That somebody was probably me. I was looking for my old trumpet case.": "w004",
   "JASMINE\u0001Look at the background, both of you. Who is that girl, and why is she waving at us?": "w005",
   "DAN\u0001Dust, old suitcases, and one very smug spider. Classic Piakan loft.": "w006",
@@ -1638,14 +1638,14 @@ function preload2(){
         seen2[id] = true;
         var a = new Audio();
         a.preload = 'auto';
-        a.src = 'audio/' + id + '.mp3?v=4';
+        a.src = 'audio/' + id + '.mp3?v=5';
       }
     }
   }catch(e){}
 }
 
 /* ---------------- Case 2 dialogue (exactly as scripted) ---------------- */
-var INTRO2 = [["JASMINE", "Twenty years is a long time to lose a bag, and even longer to lose a face."], ["DAN", "It turned up in the loft, Jas. Mum found it in a box marked \"Washington — do not throw away.\""], ["JASMINE", "Somebody wrote that in very firm biro. Somebody else ignored it for twenty years."], ["DAVID", "That somebody was probably me. I was looking for my old trumpet case."], ["JASMINE", "Look at the background, both of you. Who is that girl, and why is she waving at us?"]];
+var INTRO2 = [["JASMINE", "Twenty years is a long time to lose a bag, and even longer to lose a face."], ["DAN", "It turned up in the loft, Jas. Mum found it in a box marked \"Washington — do not throw away.\""], ["JASMINE", "Somebody wrote that in Sharpie. Somebody else ignored it for twenty years."], ["DAVID", "That somebody was probably me. I was looking for my old trumpet case."], ["JASMINE", "Look at the background, both of you. Who is that girl, and why is she waving at us?"]];
 var LOFT2 = [["DAN", "Dust, old suitcases, and one very smug spider. Classic Piakan loft."], ["JASMINE", "The photograph was tucked inside the camera case. The case came home. The camcorder did not."], ["DAVID", "I remember Dad carrying that bag everywhere. He filmed everything, including lunch."], ["JASMINE", "Turn the photograph over. There is a date stamp, and half a sentence in Mum's handwriting."], ["DAN", "Fourteenth of August, 2006. And \"Lily, on the steps —\" and then it tears off."], ["JASMINE", "So the girl has a name, or half of one. Lily. On the steps. In Washington."], ["DAVID", "I do not remember a Lily. I remember a very long queue and a very hot day."], ["JASMINE", "Log it in the notebook."]];
 var KITCHEN2 = [["JASMINE", "Mum kept the travel diary on the kitchen shelf, next to the recipe books."], ["DAN", "It smells of gravy and old plane tickets. I love this house."], ["DAVID", "Page forty-one. \"Hotel Meridian. Room 214. Dad has the bag. Again.\""], ["JASMINE", "And tucked inside the diary, a hotel key tag. Room 214, Hotel Meridian."], ["DAN", "So the bag was last seen at the hotel, not on the street. That narrows it down nicely."], ["DAVID", "Mum wrote, \"Ask the lady at the desk. She remembers everything.\""], ["JASMINE", "The lady at the desk is Eleanor Whitfield. She still works there, apparently."], ["JASMINE", "Log it in the notebook."]];
 var LIBRARY2 = [["DAN", "Why are we in the library? We have the internet at home, Jas."], ["JASMINE", "Because the library has the 2006 Washington guidebook, and the internet has opinions."], ["DAVID", "The tour in the photograph starts at the museum steps. Same railings, same lamp posts."], ["JASMINE", "The guide lists one company for that morning tour: City Tours, guide Sam Carter."], ["DAN", "One guide, one group, one very hot day. And one girl in a red ribbon."], ["DAVID", "If Lily was on the tour, she was with the guide. She was not a stranger at all."], ["JASMINE", "Log it in the notebook."]];
@@ -1841,7 +1841,7 @@ function renderLoft2(){
   stageEl.innerHTML =
     '<h2 class="sceneTitle">The Loft</h2><div class="sceneSub">THE FAMILY HOME · TWENTY YEARS OF BOXES</div>' +
     loftBannerSVG() +
-    '<p class="story">Twenty years of family history, stacked in boxes. The Washington box is up here somewhere — marked, in very firm biro, "do not throw away."</p>' +
+    '<p class="story">Twenty years of family history, stacked in boxes. The Washington box is up here somewhere — marked in Sharpie, "do not throw away."</p>' +
     '<div class="hotRow">' + hotspot2("📦 Open the Washington box","c2photo","Photograph found") + '</div>' +
     '<div id="puzzleZone"></div>' + backBar2();
   stageEl.querySelector('[data-puzzle="c2photo"]').addEventListener('click', function(){
