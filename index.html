@@ -282,6 +282,16 @@
     .stamp{font-size:15px; padding:6px 14px;}
     footer{margin-top:6px;}
   }
+  /* --- engine upgrades: gentle animation (transform/opacity only) --- */
+  #stage.stageIn{animation:pfStageFade .3s ease both;}
+  @keyframes pfStageFade{from{opacity:.3} to{opacity:1}}
+  #dialogue .box.dlgIn{animation:pfDlgUp .3s ease both;}
+  @keyframes pfDlgUp{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:translateY(0)}}
+  .stamp{animation:pfStampIn .25s ease-out both;}
+  @keyframes pfStampIn{0%{opacity:0; transform:scale(1.6) rotate(4deg)} 60%{opacity:1} 100%{opacity:1; transform:scale(1) rotate(-2deg)}}
+  @media (prefers-reduced-motion: reduce){
+    #stage.stageIn, #dialogue .box.dlgIn, .stamp, #stage > *, .shake{animation:none !important;}
+  }
 </style>
 </head>
 <body>
@@ -390,6 +400,46 @@ var state = {
 };
 function clueCount(){ var n=0; for(var k in state.clues){ if(state.clues[k]) n++; } return n; }
 function allClues(){ return clueCount() === 5; }
+
+/* ---------------- saved progress (localStorage) ---------------- */
+var SAVE_KEY = 'pfSave1';
+function saveGame(){
+  try{
+    localStorage.setItem(SAVE_KEY, JSON.stringify({
+      clues: state.clues,
+      visited: state.visited,
+      introDone: state.introDone,
+      caseClosed: state.caseClosed
+    }));
+  }catch(e){}
+}
+function loadSave(){
+  try{
+    var raw = localStorage.getItem(SAVE_KEY);
+    if(!raw) return null;
+    var d = JSON.parse(raw);
+    if(!d || typeof d !== 'object') return null;
+    return d;
+  }catch(e){ return null; }
+}
+function wipeSave(){
+  try{ localStorage.removeItem(SAVE_KEY); }catch(e){}
+}
+function resetGame(){
+  state.clues = { meta:false, headline:false, barman:false, notebook:false, timeline:false };
+  state.visited = {}; state.caseClosed = false; state.introDone = false;
+  if(typeof accusePick !== 'undefined'){ accusePick = null; accuseEvidence = []; }
+  wipeSave();
+  refreshTopbar(); renderNotebook(); renderSuspects(); renderTitle();
+}
+function resumeButtons(){
+  var sv = loadSave();
+  if(!sv || !sv.introDone || sv.caseClosed) return '';
+  var n = 0; for(var k in state.clues){ if(state.clues[k]) n++; }
+  return '<p class="story" style="margin-top:14px;"><strong>Case in progress:</strong> ' + n + ' of 5 clues found.</p>' +
+         '<p><button class="btn gold" id="btnContinue">Continue the case</button> ' +
+         '<button class="btn ghost" id="btnFresh">Start again</button></p>';
+}
 
 /* ---------------- character portraits (illustrated SVG avatars) ---------------- */
 var PORTRAITS = {
@@ -520,8 +570,42 @@ var PFVoice = (function(){
         }
       }
       var w = new Audio(); w.preload = 'auto'; w.src = 'audio/win.mp3?v=3';
+      var s1 = new Audio(); s1.preload = 'auto'; s1.src = 'audio/sfx-tap.mp3?v=1';
+      var s2 = new Audio(); s2.preload = 'auto'; s2.src = 'audio/sfx-stamp.mp3?v=1';
     }catch(e){}
   }
+  var loopEl = null;
+  function playLoop(){
+    if(!on) return;
+    try{
+      if(!loopEl){
+        loopEl = new Audio();
+        loopEl.preload = 'auto';
+        loopEl.loop = true;
+        loopEl.volume = 0.35;
+        loopEl.src = 'audio/loop-blueroom.mp3?v=1';
+      }
+      if(loopEl.paused){
+        var p = loopEl.play();
+        if(p && p.catch) p.catch(function(){});
+      }
+    }catch(e){}
+  }
+  function stopLoop(){
+    if(loopEl){ try{ loopEl.pause(); }catch(e){} }
+  }
+  function playSfx(name){
+    if(!on) return;
+    try{
+      var a = new Audio();
+      a.src = 'audio/' + name + '.mp3?v=1';
+      a.volume = 0.8;
+      var p = a.play();
+      if(p && p.catch) p.catch(function(){});
+    }catch(e){}
+  }
+  function playTap(){ playSfx('sfx-tap'); }
+  function playStamp(){ playSfx('sfx-stamp'); }
   function playWin(){
     if(!on) return;
     var a = ensure();
@@ -535,12 +619,12 @@ var PFVoice = (function(){
   function setOn(v){
     on = !!v;
     try{ localStorage.setItem('pfVoice', on ? 'on' : 'off'); }catch(e){}
-    if(!on) stop();
+    if(!on){ stop(); stopLoop(); }
     var b = document.getElementById('btnVoice');
     if(b){ b.textContent = on ? 'Voice: On' : 'Voice: Off'; b.setAttribute('aria-pressed', on ? 'true' : 'false'); }
   }
   function isOn(){ return on; }
-  return { playFor:playFor, playWin:playWin, preloadAll:preloadAll, stop:stop, setOn:setOn, isOn:isOn };
+  return { playFor:playFor, playWin:playWin, preloadAll:preloadAll, playLoop:playLoop, stopLoop:stopLoop, playTap:playTap, playStamp:playStamp, stop:stop, setOn:setOn, isOn:isOn };
 })();
 (function(){
   PFVoice.preloadAll();
@@ -577,6 +661,8 @@ function nextLine(){
   document.getElementById('dlgLine').textContent = item[1];
   dlgCurrent = item;
   PFVoice.playFor(item[0], item[1]);
+  var db = document.getElementById('dialogueBox');
+  if(db){ db.classList.remove('dlgIn'); void db.offsetWidth; db.classList.add('dlgIn'); }
 }
 document.getElementById('dialogueBox').addEventListener('click', nextLine);
 document.addEventListener('keydown', function(e){
@@ -585,10 +671,19 @@ document.addEventListener('keydown', function(e){
 
 /* ---------------- helpers ---------------- */
 var stageEl = document.getElementById('stage');
+function stageIn(){
+  try{
+    stageEl.classList.remove('stageIn');
+    void stageEl.offsetWidth;
+    stageEl.classList.add('stageIn');
+  }catch(e){}
+}
 function refreshTopbar(){ document.getElementById('clueCount').textContent = clueCount() + "/5"; }
 function awardClue(id, lines){
   if(!state.clues[id]){
     state.clues[id] = true;
+    PFVoice.playStamp();
+    saveGame();
     refreshTopbar(); renderNotebook();
   }
   say(lines, function(){ renderMap(); });
@@ -605,8 +700,16 @@ document.addEventListener('click', function(e){
   if(t && t.getAttribute && t.getAttribute('data-mum')){ mumSay(t.getAttribute('data-mum')); }
 });
 
+/* ---------------- tap sound for hotspots & map cards (event delegation) ---------------- */
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if(t && t.closest && (t.closest('[data-puzzle]') || t.closest('[data-loc]'))){ PFVoice.playTap(); }
+});
+
 /* ---------------- title screen ---------------- */
 function renderTitle(){
+  PFVoice.stopLoop();
+  stageIn();
   stageEl.innerHTML =
     '<div class="titleCard">' +
       '<div class="caseStamp">CASE Nº 1</div>' +
@@ -621,6 +724,7 @@ function renderTitle(){
         '<div class="castCard"><div class="face">' + portraitFor("DAN") + '</div><div class="nm">DAN</div><div class="role">The youngest. Notices everything.</div></div>' +
         '<div class="castCard"><div class="face">' + portraitFor("MUM") + '</div><div class="nm">MUM</div><div class="role">On the phone. Knows things. Call her.</div></div>' +
       '</div>' +
+      resumeButtons() +
       '<button class="btn gold" id="btnStart">Open the case</button>' +
     '</div>';
   document.getElementById('btnStart').addEventListener('click', function(){
@@ -630,8 +734,12 @@ function renderTitle(){
       ["DAN","Agency rules, though. We don't accuse anybody until the evidence holds up. Where do we start?"],
       ["JASMINE","With the draft itself. Everything leaves a trace — we just have to read the traces in the right order."],
       ["MUM (ON THE PHONE)","And eat something first, all of you. Detectives cannot think on empty stomachs. That is not a hint, that is a mother's ruling."]
-    ], function(){ state.introDone = true; renderMap(); });
+    ], function(){ state.introDone = true; saveGame(); renderMap(); });
   });
+  var bc = document.getElementById('btnContinue');
+  if(bc){ bc.addEventListener('click', function(){ renderMap(); }); }
+  var bf = document.getElementById('btnFresh');
+  if(bf){ bf.addEventListener('click', function(){ resetGame(); }); }
 }
 
 /* ---------------- map ---------------- */
@@ -657,6 +765,8 @@ function locStateText(loc){
   return "NOT VISITED YET";
 }
 function renderMap(){
+  PFVoice.stopLoop();
+  stageIn();
   var html = '<h2 class="sceneTitle">The Investigation Map</h2>' +
     '<div class="sceneSub">CLUES FOUND: ' + clueCount() + ' OF 5 · VISIT EVERY LOCATION</div>' +
     '<p class="story">Four places hold the pieces of last night. Work them in any order — the notebook keeps what you prove.</p>' +
@@ -680,6 +790,7 @@ function renderMap(){
 }
 function openLocation(id){
   state.visited[id] = true;
+  saveGame();
   if(id === "hq") renderHQ();
   else if(id === "club") renderClub();
   else if(id === "shop") renderShop();
@@ -695,6 +806,8 @@ function hotspot(label, puzzleId, doneText){
 
 /* ================= PIAKAN HQ ================= */
 function renderHQ(){
+  PFVoice.stopLoop();
+  stageIn();
   stageEl.innerHTML =
     '<h2 class="sceneTitle">Piakan HQ</h2><div class="sceneSub">JASMINE\'S DESK · THE MORNING AFTER</div>' +
     '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.4);" aria-hidden="true"><defs><linearGradient id="hqWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33523f"/><stop offset="1" stop-color="#243a2c"/></linearGradient><radialGradient id="hqLampGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e9b949" stop-opacity=".5"/><stop offset="1" stop-color="#e9b949" stop-opacity="0"/></radialGradient><pattern id="hqDots" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.6" fill="#f6efdd" opacity=".09"/></pattern></defs>' +
@@ -846,6 +959,8 @@ function startHeadline(){
 <script>
 /* ================= THE BLUE ROOM ================= */
 function renderClub(){
+  PFVoice.playLoop();
+  stageIn();
   stageEl.innerHTML =
     '<h2 class="sceneTitle">The Blue Room</h2><div class="sceneSub">THE JAZZ CLUB · SOUNDCHECK, THIS AFTERNOON</div>' +
     '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.45);" aria-hidden="true"><defs><pattern id="clubBrick" width="46" height="20" patternUnits="userSpaceOnUse"><rect width="46" height="20" fill="#2a1c26"/><path d="M0 9.4 h46 M0 19.4 h46 M11 0 v9.4 M34 9.4 v10 M11 19.4 v1" stroke="#1a1016" stroke-width="1.6"/></pattern><linearGradient id="clubSpot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9b949" stop-opacity=".5"/><stop offset="1" stop-color="#e9b949" stop-opacity="0"/></linearGradient></defs>' +
@@ -1046,6 +1161,8 @@ function shelfSVG(variant){
 }
 var diffFound = {};
 function renderShop(){
+  PFVoice.stopLoop();
+  stageIn();
   stageEl.innerHTML =
     '<h2 class="sceneTitle">The Record Shop</h2><div class="sceneSub">CRATES AND POSTERS · THE MORNING BROWSE</div>' +
     shopBannerSVG() +
@@ -1096,6 +1213,8 @@ function startSpotdiff(){
 
 /* ================= THE EDITOR'S OFFICE ================= */
 function renderOffice(){
+  PFVoice.stopLoop();
+  stageIn();
   stageEl.innerHTML =
     '<h2 class="sceneTitle">The Editor\'s Office</h2><div class="sceneSub">WHERE DRAFTS GO TO BE PROOFREAD</div>' +
     '<svg viewBox="0 0 800 150" style="width:100%;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.4);" aria-hidden="true"><defs><linearGradient id="offWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2e404e"/><stop offset="1" stop-color="#22303a"/></linearGradient><pattern id="offDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3.4" cy="3.4" r="1.4" fill="#f6efdd" opacity=".07"/></pattern></defs>' +
@@ -1248,6 +1367,7 @@ function renderSuspects(){
       document.getElementById('suspectsPanel').style.display = "none";
       if(result.ok){
         state.caseClosed = true;
+        saveGame();
         say([
           ["JASMINE","Theo Wray. You were sent the draft at 6.03 PM to proofread it. At 9.47 PM you copied the file. At 9.52 PM you were at the Blue Room bar, photographing the pages. And at 7.15 AM you filed my work under your pen name — J. Marlowe."],
           ["THEO (ON THE PHONE)","…The notebook. I knew I'd left the notebook."],
@@ -1271,7 +1391,9 @@ function openSuspects(){
 
 /* ================= ending ================= */
 function renderEnding(){
+  PFVoice.stopLoop();
   PFVoice.playWin();
+  stageIn();
   stageEl.innerHTML =
     '<div class="titleCard">' +
       '<div class="kicker">THE PIAKAN FILES</div>' +
@@ -1284,12 +1406,7 @@ function renderEnding(){
       '<p style="margin-top:18px;"><button class="btn" id="btnAgain">Play again</button></p>' +
       '<p style="font-size:12px;opacity:.6;">The Piakan Files · Case 1: The Byline Bandit · A Mrakpor Agency production</p>' +
     '</div>';
-  document.getElementById('btnAgain').addEventListener('click', function(){
-    state.clues = { meta:false, headline:false, barman:false, notebook:false, timeline:false };
-    state.visited = {}; state.caseClosed = false; state.introDone = false;
-    accusePick = null; accuseEvidence = [];
-    refreshTopbar(); renderNotebook(); renderSuspects(); renderTitle();
-  });
+  document.getElementById('btnAgain').addEventListener('click', function(){ resetGame(); });
 }
 
 /* ================= top bar wiring & init ================= */
@@ -1309,10 +1426,20 @@ document.getElementById('btnSuspects').addEventListener('click', openSuspects);
 document.getElementById('btnCloseSuspects').addEventListener('click', function(){
   document.getElementById('suspectsPanel').style.display = "none";
 });
+(function(){
+  var sv = loadSave();
+  if(sv){
+    if(sv.clues){ for(var k in state.clues){ if(sv.clues[k]) state.clues[k] = true; } }
+    if(sv.visited){ state.visited = sv.visited; }
+    state.introDone = !!sv.introDone;
+    state.caseClosed = !!sv.caseClosed;
+  }
+})();
 refreshTopbar();
 renderNotebook();
 renderSuspects();
-renderTitle();
+if(state.caseClosed) renderEnding();
+else renderTitle();
 </script>
 </body>
 </html>
