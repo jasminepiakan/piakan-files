@@ -213,6 +213,75 @@
   .sBody{flex:1; min-width:0;}
   .evPick{box-shadow:0 3px 8px rgba(60,45,10,.15);}
   .stamp{box-shadow:inset 0 0 0 1.5px rgba(12,131,132,.45), 0 4px 10px rgba(0,0,0,.18);}
+
+  /* ============ DESKTOP FIT — landscape screens: the game fills the frame height,
+     sizes scale to the frame so screens fit without the page scrolling ============ */
+  @media (min-width:620px) and (orientation:landscape){
+    html,body{height:100%;}
+    body{min-height:0; overflow:hidden;}
+    .wrap{height:100vh; height:100dvh; display:flex; flex-direction:column; padding:10px 12px 12px;}
+    #topbar{flex:0 0 auto; padding:4px 2px;}
+    #stage{flex:1 1 auto; min-height:0; overflow-y:auto; padding:12px 16px;}
+    footer{flex:0 0 auto; margin-top:10px;}
+    h2.sceneTitle{font-size:clamp(19px,3.4vh,23px); margin:0 0 2px;}
+    .sceneSub{margin-bottom:6px;}
+    p.story{font-size:clamp(13.5px,1.95vh,15.5px); line-height:1.48; margin:6px 0;}
+    .btn{padding:10px 20px; font-size:14.5px;}
+    /* title & ending cards fill the stage and scale to the frame height */
+    .titleCard{height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:clamp(10px,2.2vh,30px) 22px clamp(8px,1.8vh,26px); margin:0;}
+    .titleCard h1{font-size:clamp(27px,5.6vh,42px) !important; margin:4px 0 2px;}
+    .titleCard h3{font-size:clamp(15px,2.6vh,20px); margin:2px 0 8px;}
+    .titleCard .kicker{font-size:11px;}
+    .agencyBadge{width:clamp(38px,8.5vh,74px); height:clamp(38px,8.5vh,74px); margin-bottom:2px;}
+    .caseStamp{top:10px; right:12px; font-size:11px; padding:4px 8px;}
+    .castRow{flex-wrap:nowrap; margin:clamp(8px,1.8vh,16px) 0;}
+    .castCard{width:clamp(116px,19vh,150px); padding:8px 10px;}
+    .castCard .face{width:clamp(46px,9vh,76px); height:clamp(46px,9vh,76px);}
+    .castCard .nm{font-size:12px;}
+    .castCard .role{font-size:11px; line-height:1.3;}
+    /* map & location screens */
+    .mapGrid{gap:10px; grid-template-columns:repeat(4,1fr);}
+    .locCard{padding:12px 14px;}
+    .locThumb{height:clamp(52px,9.5vh,88px); margin-bottom:8px;}
+    .locCard .locName{font-size:17px;}
+    .hotspot{padding:10px 14px; font-size:14.5px;}
+    .hotRow{margin:6px 0;}
+    /* while a puzzle is open, the scene banner becomes a slim strip so the puzzle fits */
+    #stage:has(#puzzleZone > .puzzle) > svg{height:clamp(36px,8vh,150px);}
+    /* puzzles */
+    .puzzle{padding:12px 14px; margin:8px 0;}
+    .puzzle h3{font-size:17px;}
+    .puzzle .puzzleSub{font-size:12.5px; line-height:1.4; margin-bottom:8px;}
+    .puzzleBar .btn{padding:8px 16px;}
+    .subeditText{font-size:15px; line-height:1.6; padding:10px 14px;}
+    .pkey{height:clamp(52px,10.5vh,110px);}
+    .seqDots{min-height:18px; font-size:16px;}
+    .keysRow{margin:8px 0 4px;}
+    .tlList{gap:6px; margin:8px 0;}
+    .tlCard{padding:7px 12px; font-size:13.5px;}
+    #puzzleZone .tlList{display:grid; grid-template-columns:1fr 1fr;}
+    .diffScene{padding:4px;}
+    .sentenceLine{min-height:46px; font-size:16px;}
+    .wordChip{padding:8px 12px; font-size:14px;}
+  }
+  /* short landscape frames (e.g. the embed's minimum height): one notch tighter */
+  @media (min-width:620px) and (orientation:landscape) and (max-height:600px){
+    #stage{padding:10px 14px;}
+    #stage:has(#puzzleZone > .puzzle) > svg{height:clamp(30px,6vh,150px);}
+    p.story{font-size:13px; line-height:1.42; margin:4px 0;}
+    .btn{padding:8px 16px; font-size:14px;}
+    .hotspot{padding:8px 12px; font-size:14px;}
+    .puzzle{padding:10px 12px;}
+    .puzzle h3{font-size:16px;}
+    .subeditText{font-size:14px; line-height:1.5; padding:8px 12px;}
+    .pkey{height:9vh;}
+    .seqDots{min-height:16px; font-size:14px;}
+    .wordChip{padding:7px 10px; font-size:13.5px;}
+    .sentenceLine{min-height:42px; font-size:15px;}
+    .tlCard{font-size:13px; padding:6px 10px;}
+    .stamp{font-size:15px; padding:6px 14px;}
+    footer{margin-top:6px;}
+  }
 </style>
 </head>
 <body>
